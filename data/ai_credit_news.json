@@ -1,15 +1,15 @@
 {
- "as_of": "2026-11-27",
+ "as_of": "2026-11-30",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written weekly by the scheduled task from news; only numbers stated in a linked source.",
  "items": [
   {
    "key": "orcl",
-   "cds_bp": 356,
-   "date": "2026-11-25",
+   "cds_bp": 371,
+   "date": "2026-11-30",
    "record_high": true,
-   "source": "BigGo Finance (S&P Global Market Intelligence 자료)",
-   "url": "https://finance.biggo.com/news/327572f9-1422-43d5-98bb-b93416d5648b",
-   "note": "25일 5년 CDS가 사상 최고인 356bp(3.56%)를 기록했다고 보도했습니다. 1년 전 80bp 아래에서 4배 넘게 올랐다고 적었습니다."
+   "source": "Yahoo Finance via AOL (Global Markets Investor 자료)",
+   "url": "https://www.aol.com/articles/oracle-stock-crumbling-investors-rush-183546000.html",
+   "note": "5년 CDS가 사상 최고인 371bp로 치솟았다고 보도했습니다. 2008년 금융위기 고점 약 200bp의 두 배에 가깝다고 적었고, 수치의 날짜는 적혀 있지 않습니다."
   },
   {
    "key": "avgo",
@@ -31,6 +31,16 @@
   }
  ],
  "events": [
+  {
+   "date": "2026-11-30",
+   "text": "야후 파이낸스(브라이언 소지)는 Global Markets Investor 자료를 인용해 오라클 5년 CDS가 사상 최고인 371bp로 치솟았다고 보도했습니다. 2008년 금융위기 고점 약 200bp의 두 배에 가깝다고 적었습니다.",
+   "url": "https://www.aol.com/articles/oracle-stock-crumbling-investors-rush-183546000.html"
+  },
+  {
+   "date": "2026-11-25",
+   "text": "S&P가 브로드컴의 장기 신용등급 A-를 유지하고 전망을 안정적으로 두었습니다.",
+   "url": "https://cbonds.com/news/4191795/"
+  },
   {
    "date": "2026-11-25",
    "text": "Longbridge는 ICE Data Services 자료를 인용해 엔비디아 5년 CDS가 수요일 6bp 넓어진 147.27bp로 장중 사상 최고를 기록했다고 보도했습니다.",
