@@ -1,15 +1,15 @@
 {
- "as_of": "2026-12-01",
+ "as_of": "2026-12-02",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written weekly by the scheduled task from news; only numbers stated in a linked source.",
  "items": [
   {
    "key": "orcl",
-   "cds_bp": 371,
-   "date": "2026-11-30",
-   "record_high": true,
-   "source": "Yahoo Finance via AOL (Global Markets Investor 자료)",
-   "url": "https://www.aol.com/articles/oracle-stock-crumbling-investors-rush-183546000.html",
-   "note": "5년 CDS가 사상 최고인 371bp로 치솟았다고 보도했습니다. 2008년 금융위기 고점 약 200bp의 두 배에 가깝다고 적었고, 수치의 날짜는 적혀 있지 않습니다."
+   "cds_bp": 377,
+   "date": "2026-12-01",
+   "record_high": false,
+   "source": "TipRanks via Yahoo Finance (S&P Global Market Intelligence 자료)",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-stock-orcl-looks-cheap-205600194.html",
+   "note": "11월 25일 S&P Global Market Intelligence 기준 5년 CDS가 377bp로 마이크로소프트(52bp)의 약 7.2배라고 적었습니다. 본문에서 사상 최고라고 하지는 않았습니다."
   },
   {
    "key": "avgo",
@@ -22,15 +22,25 @@
   },
   {
    "key": "nvda",
-   "cds_bp": 147.27,
-   "date": "2026-11-25",
-   "record_high": true,
-   "source": "Longbridge (ICE Data Services 자료)",
-   "url": "https://longbridge.com/en/news/306832465",
-   "note": "수요일 5년 CDS가 6bp 넓어진 147.27bp로 장중 사상 최고를 기록했다고 적었습니다(ICE Data Services)."
+   "cds_bp": 139,
+   "date": "2026-12-02",
+   "record_high": false,
+   "source": "TokenPost",
+   "url": "https://www.tokenpost.com/news/insights/66880",
+   "note": "11월 27일 5년 CDS 연간 보호 비용이 1.39%포인트(139bp)였고 부도 확률 11%를 함축한다고 적었습니다. 사상 최고라고 하지는 않았습니다."
   }
  ],
  "events": [
+  {
+   "date": "2026-12-02",
+   "text": "TokenPost는 11월 27일 엔비디아 5년 CDS 연간 보호 비용이 1.39%포인트(139bp)로 부도 확률 11%를 함축한다고 보도했습니다. 사상 최고라고 하지는 않았고, 11월 25일 장중 사상 최고 147.27bp보다 낮습니다.",
+   "url": "https://www.tokenpost.com/news/insights/66880"
+  },
+  {
+   "date": "2026-12-01",
+   "text": "TipRanks(야후 파이낸스)는 S&P Global Market Intelligence 자료를 인용해 11월 25일 오라클 5년 CDS가 377bp로 마이크로소프트 52bp의 약 7.2배였다고 보도했습니다. 본문에서 사상 최고라고 하지는 않았습니다.",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-stock-orcl-looks-cheap-205600194.html"
+  },
   {
    "date": "2026-11-30",
    "text": "야후 파이낸스(브라이언 소지)는 Global Markets Investor 자료를 인용해 오라클 5년 CDS가 사상 최고인 371bp로 치솟았다고 보도했습니다. 2008년 금융위기 고점 약 200bp의 두 배에 가깝다고 적었습니다.",
