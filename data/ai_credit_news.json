@@ -1,15 +1,15 @@
 {
- "as_of": "2026-12-03",
+ "as_of": "2026-12-07",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written weekly by the scheduled task from news; only numbers stated in a linked source.",
  "items": [
   {
    "key": "orcl",
-   "cds_bp": 377,
-   "date": "2026-12-01",
-   "record_high": false,
-   "source": "TipRanks via Yahoo Finance (S&P Global Market Intelligence 자료)",
-   "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-stock-orcl-looks-cheap-205600194.html",
-   "note": "11월 25일 S&P Global Market Intelligence 기준 5년 CDS가 377bp로 마이크로소프트(52bp)의 약 7.2배라고 적었습니다. 본문에서 사상 최고라고 하지는 않았습니다."
+   "cds_bp": 384.87,
+   "date": "2026-12-04",
+   "record_high": true,
+   "source": "Crypto Briefing",
+   "url": "https://cryptobriefing.com/oracle-credit-default-swaps-record-high/",
+   "note": "12월 4일 오라클 5년 CDS가 21.27bp 넓어진 384.87bp로 새 고점(사상 최고)을 기록했다고 적었습니다. 데이터 출처는 밝히지 않았습니다."
   },
   {
    "key": "avgo",
@@ -31,6 +31,11 @@
   }
  ],
  "events": [
+  {
+   "date": "2026-12-04",
+   "text": "Crypto Briefing은 12월 4일 오라클 5년 CDS가 21.27bp 넓어진 384.87bp로 사상 최고를 기록했다고 보도했습니다. 데이터 출처는 적혀 있지 않습니다.",
+   "url": "https://cryptobriefing.com/oracle-credit-default-swaps-record-high/"
+  },
   {
    "date": "2026-12-02",
    "text": "TokenPost는 11월 27일 엔비디아 5년 CDS 연간 보호 비용이 1.39%포인트(139bp)로 부도 확률 11%를 함축한다고 보도했습니다. 사상 최고라고 하지는 않았고, 11월 25일 장중 사상 최고 147.27bp보다 낮습니다.",
