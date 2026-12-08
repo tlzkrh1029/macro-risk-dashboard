@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-07",
+ "as_of": "2026-12-08",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written weekly by the scheduled task from news; only numbers stated in a linked source.",
  "items": [
   {
@@ -22,15 +22,25 @@
   },
   {
    "key": "nvda",
-   "cds_bp": 139,
-   "date": "2026-12-02",
+   "cds_bp": 135.675,
+   "date": "2026-12-08",
    "record_high": false,
-   "source": "TokenPost",
-   "url": "https://www.tokenpost.com/news/insights/66880",
-   "note": "11월 27일 5년 CDS 연간 보호 비용이 1.39%포인트(139bp)였고 부도 확률 11%를 함축한다고 적었습니다. 사상 최고라고 하지는 않았습니다."
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/08/nvidia-credit-rating-jensen-huang.html",
+   "note": "12월 8일 5년 CDS가 135.675bp로 일주일 전보다 약 7% 올랐다고 적었습니다. 11월 20일 종가 146bp보다 낮고 사상 최고라고 하지는 않았습니다."
   }
  ],
  "events": [
+  {
+   "date": "2026-12-08",
+   "text": "CNBC는 엔비디아 5년 CDS가 12월 8일 135.675bp로 일주일 전보다 약 7% 올랐고, S&P의 부정적 관찰 대상 지정 뒤 한 단계 하향 가능성이 거론된다고 보도했습니다. 새 등급 조치는 없었고 사상 최고라고 하지도 않았습니다.",
+   "url": "https://www.cnbc.com/2026/12/08/nvidia-credit-rating-jensen-huang.html"
+  },
+  {
+   "date": "2026-12-08",
+   "text": "TLDR Daily News(AI 작성 요약)는 파이낸셜타임스를 인용해 오라클 CDS가 12월 7일 400bp를 넘었다고 보도했습니다. 기사에 만기는 적혀 있지 않고 사상 최고라고 하지도 않았으며, 다른 출처로 확인되지 않았습니다.",
+   "url": "https://tldrdailynews.com/news/business/business/oracle-credit-spreads-breach-400-basis-points-amid-ai-debt-concerns-rv4tsqyfvb"
+  },
   {
    "date": "2026-12-04",
    "text": "Crypto Briefing은 12월 4일 오라클 5년 CDS가 21.27bp 넓어진 384.87bp로 사상 최고를 기록했다고 보도했습니다. 데이터 출처는 적혀 있지 않습니다.",
