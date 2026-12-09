@@ -1,15 +1,15 @@
 {
- "as_of": "2026-12-08",
+ "as_of": "2026-12-09",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written weekly by the scheduled task from news; only numbers stated in a linked source.",
  "items": [
   {
    "key": "orcl",
-   "cds_bp": 384.87,
-   "date": "2026-12-04",
+   "cds_bp": 399.7,
+   "date": "2026-12-07",
    "record_high": true,
-   "source": "Crypto Briefing",
-   "url": "https://cryptobriefing.com/oracle-credit-default-swaps-record-high/",
-   "note": "12월 4일 오라클 5년 CDS가 21.27bp 넓어진 384.87bp로 새 고점(사상 최고)을 기록했다고 적었습니다. 데이터 출처는 밝히지 않았습니다."
+   "source": "Tilt",
+   "url": "https://tilt.now/news/story/2026-12-07-oracles-5-year-cds-hits-record-399-7-bps-as-ai-credit-risk-3rbzcbjeyqfnhebfyswvo6rs4",
+   "note": "12월 7일 오라클 5년 CDS가 사상 최고인 399.7bp로 치솟았다고 적었습니다. 데이터 출처는 밝히지 않았습니다."
   },
   {
    "key": "avgo",
@@ -31,6 +31,11 @@
   }
  ],
  "events": [
+  {
+   "date": "2026-12-07",
+   "text": "Tilt는 12월 7일 오라클 5년 CDS가 사상 최고인 399.7bp로 치솟았다고 보도했습니다. 같은 기사는 브로드컴 181.6bp, 엔비디아 136.5bp를 함께 적었지만 만기와 날짜는 밝히지 않았고, 데이터 출처도 적혀 있지 않습니다.",
+   "url": "https://tilt.now/news/story/2026-12-07-oracles-5-year-cds-hits-record-399-7-bps-as-ai-credit-risk-3rbzcbjeyqfnhebfyswvo6rs4"
+  },
   {
    "date": "2026-12-08",
    "text": "CNBC는 엔비디아 5년 CDS가 12월 8일 135.675bp로 일주일 전보다 약 7% 올랐고, S&P의 부정적 관찰 대상 지정 뒤 한 단계 하향 가능성이 거론된다고 보도했습니다. 새 등급 조치는 없었고 사상 최고라고 하지도 않았습니다.",
