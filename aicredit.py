@@ -1,8 +1,10 @@
 """AI credit watch: the reference tab next to the weekly verdict.
 
 Nothing here feeds the verdict, the regime or the scorecard, and each block fails on its own. Seven views, in the page's order:
-  step 1  capex / operating cash flow            SEC filings, cached in data/ai_credit_sec.json
-  step 2  distance to default                    Yahoo prices + SEC shares and debt + 2y Treasury yield
+  step 1  capex / operating cash flow            SEC filings, cached in data/ai_credit_sec.json (trailing four quarters
+                                                 when the filings allow it), notes from data/ai_credit_manual.json
+  step 2  distance to default                    Yahoo prices + SEC shares and debt + 2y Treasury yield; a second value
+                                                 with lease liabilities added to the debt
           reported 5-year CDS                    data/ai_credit_news.json, written weekly by the routine from news
           corporate bond prices                  FINRA, link only (no free automated access)
   step 3  share price vs the S&P 500             Yahoo
@@ -23,6 +25,7 @@ import requests
 ROOT = Path(__file__).resolve().parent
 SEC_CACHE = ROOT / "data" / "ai_credit_sec.json"
 NEWS = ROOT / "data" / "ai_credit_news.json"
+MANUAL = ROOT / "data" / "ai_credit_manual.json"  # facts from filings that the companyfacts API does not carry
 COMPANIES = [  # (key, Korean name, ticker, SEC CIK)
     ("orcl", "오라클", "ORCL", "0001341439"),
     ("avgo", "브로드컴", "AVGO", "0001730168"),
@@ -36,6 +39,10 @@ CAPEX_TAGS = ("PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquirePr
 DEBT_PAIRS = [  # (noncurrent, current, rank): balance-sheet pairs, ranked below LongTermDebt and above the maturity sum
     ("LongTermDebtNoncurrent", "LongTermDebtCurrent", 2),
     ("LongTermNotesAndLoans", "NotesPayableCurrent", 1),  # Oracle tags its notes this way every quarter
+]
+LEASE_TAGS = [  # (one tag for the whole liability, or its current + noncurrent pair)
+    ("OperatingLeaseLiability", ("OperatingLeaseLiabilityCurrent", "OperatingLeaseLiabilityNoncurrent")),
+    ("FinanceLeaseLiability", ("FinanceLeaseLiabilityCurrent", "FinanceLeaseLiabilityNoncurrent")),
 ]
 MATURITY_TAGS = ["LongTermDebtMaturitiesRepaymentsOfPrincipalInNextTwelveMonths",
                  "LongTermDebtMaturitiesRepaymentsOfPrincipalInYearTwo",
@@ -80,19 +87,72 @@ def _debt(g):
     return {"value": val, "date": end, "how": how}
 
 
+def _days(a, b):
+    return (pd.Timestamp(b) - pd.Timestamp(a)).days
+
+
+def _trailing(facts, start, end):
+    """Trailing four quarters ending with the year-to-date period (start, end); None when a piece is missing.
+
+    Cash flow in a 10-Q runs from the first day of the fiscal year, so three companies with three fiscal calendars
+    report three different spans. The year-to-date value, plus the last full fiscal year, minus the same span a
+    year earlier, is the same twelve months for each. Days are matched loosely: 52/53-week years shift by a week.
+    """
+    if (start, end) not in facts:
+        return None
+    span = _days(start, end)
+    if span > 380:  # longer than a fiscal year: not a period this sum understands
+        return None
+    if span >= 350:
+        return facts[(start, end)]["val"]
+    near = lambda a, b: abs(_days(a, b)) <= 10  # noqa: E731
+    year_end = pd.Timestamp(start) - timedelta(days=1)
+    full = [x for (s, e), x in facts.items() if s and near(e, year_end) and 350 <= _days(s, e) <= 380]
+    same = [x for (s, e), x in facts.items()
+            if s and near(e, pd.Timestamp(end) - timedelta(days=364)) and near(s, pd.Timestamp(start) - timedelta(days=364))]
+    if not full or not same:
+        return None
+    return facts[(start, end)]["val"] + full[0]["val"] - same[0]["val"]
+
+
 def _capex_ocf(g):
-    """The newest period that has both capex (under either tag) and operating cash flow."""
+    """The newest period that has both capex (under either tag) and operating cash flow, and its trailing four quarters."""
     ocf = _facts(g, "NetCashProvidedByUsedInOperatingActivities", True)
     best = None
     for tag in CAPEX_TAGS:
         cap = _facts(g, tag, True)
         for k in set(cap) & set(ocf):
-            if best is None or (k[1], k[0]) > (best[0][1], best[0][0]):
-                best = (k, cap[k])
+            if _days(*k) > 380:  # a span longer than a fiscal year is not a reporting period
+                continue
+            # newest end first; for one end the longest span, which is the fiscal year to date (a filing that also
+            # tags the quarter alone must not hide it: the trailing sum is built on the year-to-date figure)
+            if best is None or (k[1], best[0][0]) > (best[0][1], k[0]):
+                best = (k, cap)
     if best is None:
         return None
     k, cap = best
-    return {"capex": cap["val"], "ocf": ocf[k]["val"], "start": k[0], "end": k[1], "form": cap["form"]}
+    out = {"capex": cap[k]["val"], "ocf": ocf[k]["val"], "start": k[0], "end": k[1], "form": cap[k]["form"], "ttm": None}
+    try:
+        c, o = _trailing(cap, *k), _trailing(ocf, *k)
+        if c is not None and o is not None:
+            out["ttm"] = {"capex": c, "ocf": o, "end": k[1]}
+    except (KeyError, TypeError, ValueError):  # an oddly shaped filing: the year-to-date figures still stand
+        pass
+    return out
+
+
+def _leases(g, day):
+    """Lease liabilities on the balance sheet (operating + finance) on the debt's day; None when not tagged that day."""
+    total, found = 0, False
+    on_day = lambda tag: next((x["val"] for (_, e), x in _facts(g, tag, False).items() if e == day), None)  # noqa: E731
+    for whole, (current, noncurrent) in LEASE_TAGS:
+        v = on_day(whole)
+        if v is None:
+            a, b = on_day(current), on_day(noncurrent)
+            v = a + b if a is not None and b is not None else None
+        if v is not None:
+            total, found = total + v, True
+    return {"value": total, "date": day} if found else None
 
 
 def sec_company(cik, user_agent):
@@ -104,7 +164,12 @@ def sec_company(cik, user_agent):
     shares = max(facts["dei"]["EntityCommonStockSharesOutstanding"]["units"]["shares"], key=lambda x: x["end"])
     cash = _facts(g, "CashAndCashEquivalentsAtCarryingValue", False)
     cash = max(cash.values(), key=lambda x: x["end"]) if cash else None
-    return {"shares": shares["val"], "shares_date": shares["end"], "debt": _debt(g),
+    debt = _debt(g)
+    try:
+        lease = _leases(g, debt["date"]) if debt else None
+    except (KeyError, TypeError, ValueError):
+        lease = None
+    return {"shares": shares["val"], "shares_date": shares["end"], "debt": debt, "lease": lease,
             "cash": {"value": cash["val"], "date": cash["end"]} if cash else None, "cashflow": _capex_ocf(g)}
 
 
@@ -162,10 +227,41 @@ def _sec_entry_ok(c):
     if cf is not None and not (isinstance(cf, dict) and isinstance(cf.get("capex"), num) and isinstance(cf.get("ocf"), num)
                                and isinstance(cf.get("start"), str) and isinstance(cf.get("end"), str)):
         return False
-    debt = c.get("debt")
-    if debt is not None and not (isinstance(debt, dict) and isinstance(debt.get("value"), num) and isinstance(debt.get("date"), str)):
+    ttm = (cf or {}).get("ttm")
+    if ttm is not None and not (isinstance(ttm, dict) and isinstance(ttm.get("capex"), num) and isinstance(ttm.get("ocf"), num)):
         return False
+    for part in ("debt", "lease"):
+        x = c.get(part)
+        if x is not None and not (isinstance(x, dict) and isinstance(x.get("value"), num) and isinstance(x.get("date"), str)):
+            return False
     return c.get("shares") is None or isinstance(c.get("shares"), num)
+
+
+def load_manual():
+    """Hand-kept facts from filings (leases not yet commenced, what an operating cash flow contains), each with its
+    source link. Anything of the wrong shape is left out; a missing file is simply no notes."""
+    try:
+        raw = json.loads(MANUAL.read_text())
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    num = (int, float)
+    for key, c in (raw.get("companies") if isinstance(raw, dict) and isinstance(raw.get("companies"), dict) else {}).items():
+        if not isinstance(c, dict):
+            continue
+        got = {"notes": []}
+        for part in ("lease", "uncommenced"):
+            x = c.get(part)
+            if (isinstance(x, dict) and isinstance(x.get("value"), num) and not isinstance(x.get("value"), bool) and x["value"] > 0
+                    and _day(x.get("date")) is not None and _https(x.get("url"))):
+                got[part] = {"value": x["value"], "date": x["date"][:10], "url": x["url"]}
+        for n in c.get("notes") if isinstance(c.get("notes"), list) else []:
+            if isinstance(n, dict) and isinstance(n.get("text"), str) and n["text"].strip() and _https(n.get("url")) \
+                    and _day(n.get("date")) is not None:
+                got["notes"].append({"date": n["date"][:10], "text": n["text"].strip()[:300], "url": n["url"]})
+        got["notes"] = sorted(got["notes"], key=lambda n: n["date"], reverse=True)[:2]
+        out[key] = got
+    return out
 
 
 # --- reported CDS and events (written by the weekly routine from news; never computed here) ---
@@ -211,13 +307,22 @@ def load_news(friday):
             continue
         valid.setdefault(x["key"], []).append(
             {"key": x["key"], "cds_bp": bp, "date": str(day.date()), "record_high": x.get("record_high") is True,
+             "confirmed": x.get("confirmed") is True,  # the article names where the number comes from
              "source": x["source"].strip()[:120], "url": x["url"],
              "note": x["note"][:200] if isinstance(x.get("note"), str) else "",
              "fresh": (friday - day).days <= NEWS_FRESH_DAYS})
     items = []
-    for reports in valid.values():  # newest report with a number; a newer one without a number never hides it
+    for reports in valid.values():
+        # A report that names its data provider leads while it is fresh; a newer report that does not rides along
+        # beside it instead of replacing it. A newer one without a number never hides a number.
         numbered = [r for r in reports if r["cds_bp"] is not None]
-        items.append(max(numbered or reports, key=lambda r: r["date"]))
+        sure = [r for r in numbered if r["confirmed"] and r["fresh"]]
+        main = max(sure or numbered or reports, key=lambda r: r["date"])
+        newer = [r for r in numbered if not r["confirmed"] and r["date"] > main["date"]]
+        if main["confirmed"] and newer:
+            n = max(newer, key=lambda r: r["date"])
+            main = dict(main, newer={k: n[k] for k in ("cds_bp", "date", "record_high", "source", "url", "fresh")})
+        items.append(main)
     last = str((friday + timedelta(days=4)).date())
     events = []
     for e in raw.get("events") if isinstance(raw.get("events"), list) else []:
@@ -260,6 +365,16 @@ def _won(v):
     return f"{round(v / 1e8):,}억 달러"
 
 
+def _bpnum(v):
+    """399.7 stays 399.7 (a rounded 400 would read as a level it never printed); 179.0 prints as 179."""
+    return f"{v:.1f}".rstrip("0").rstrip(".")
+
+
+def _ym(day):
+    t = pd.Timestamp(day)
+    return f"{t.year}년 {t.month}월"
+
+
 def _flag_day(s, friday, what, out):
     """Note a value taken from before the day (Saturday runs: FRED next-day series stop at Thursday)."""
     used = s.loc[friday - timedelta(days=4):friday].index[-1]
@@ -299,21 +414,30 @@ def _group(names):
 
 # --- the tab ---
 
-def _capex_block(sec, out):
+def _capex_block(sec, manual, out):
     rows, minus, missing = [], [], []
     for key, name, _, _ in COMPANIES:
         c = sec.get("companies", {}).get(key, {})
         cf = c.get("cashflow")
+        m = manual.get(key, {})
         if not cf:
             missing.append(name)
-        elif cf["ocf"] <= 0:
+            continue
+        ttm = cf.get("ttm")
+        use = ttm if ttm and ttm["ocf"] > 0 else cf  # the same twelve months for every company when the filings allow
+        if use["ocf"] <= 0:
             minus.append(name)
-        else:
-            rows.append({"key": key, "name": name, "capex": cf["capex"], "ocf": cf["ocf"], "ratio": cf["capex"] / cf["ocf"] * 100,
-                         "period": _period(cf["start"], cf["end"]), "end": cf["end"],
-                         "debt": (c.get("debt") or {}).get("value"), "debt_date": (c.get("debt") or {}).get("date")})
+            continue
+        rows.append({"key": key, "name": name, "capex": use["capex"], "ocf": use["ocf"], "ratio": use["capex"] / use["ocf"] * 100,
+                     "basis": "ttm" if use is ttm else "ytd",
+                     "period": f"최근 4개 분기({_ym(cf['end'])}까지)" if use is ttm else _period(cf["start"], cf["end"]),
+                     "end": cf["end"], "ytd": {"capex": cf["capex"], "ocf": cf["ocf"], "period": _period(cf["start"], cf["end"])},
+                     "debt": (c.get("debt") or {}).get("value"), "debt_date": (c.get("debt") or {}).get("date"),
+                     "uncommenced": m.get("uncommenced"), "notes": m.get("notes", [])})
     if missing:
         out["warnings"].append(f"{_and(missing)} 설비투자·현금흐름 공시 값이 없습니다")
+    if rows and len({r["basis"] for r in rows}) > 1:
+        out["warnings"].append("설비투자 ÷ 영업현금흐름의 기간이 회사마다 다릅니다(최근 4개 분기 합계를 만들지 못한 회사는 회계연도 누계)")
     out["capex"] = rows
     names = [r["name"] for r in rows]
     over = [r for r in rows if r["capex"] > r["ocf"]]
@@ -379,7 +503,7 @@ def _stocks_block(series, friday, prior, fridays, prices, out):
     out["stocks_reading"] = head + tail
 
 
-def _dd_block(series, friday, prior, sec, prices, news, out):
+def _dd_block(series, friday, prior, sec, manual, prices, news, out):
     names = {k: n for k, n, _, _ in COMPANIES}
     dd = []
     try:
@@ -403,7 +527,20 @@ def _dd_block(series, friday, prior, sec, prices, news, out):
             out["warnings"].append(f"{name} 부도 거리를 계산하지 못했습니다")
             continue
         if math.isfinite(now) and math.isfinite(then):
-            dd.append({"key": key, "name": name, "dd": now, "prior": then, "debt_date": c["debt"]["date"]})
+            row = {"key": key, "name": name, "dd": now, "prior": then, "debt_date": c["debt"]["date"]}
+            # leases are debt in all but name: the same model with lease liabilities of the same balance-sheet day added.
+            # SEC's own tag when the cache has it, else the hand-kept figure, and only when it is of that day.
+            lease, src = c.get("lease"), "sec"
+            if not lease:
+                lease, src = manual.get(key, {}).get("lease"), "manual"
+            if lease and abs((pd.Timestamp(lease["date"]) - pd.Timestamp(c["debt"]["date"])).days) <= 7:
+                try:
+                    wide = distance_to_default(prices[key], c["shares"], debt + lease["value"], rate, friday)
+                    if math.isfinite(wide):
+                        row.update(dd_lease=wide, lease=lease["value"], lease_src=src, lease_url=lease.get("url"))
+                except (ValueError, ZeroDivisionError, IndexError):
+                    pass
+            dd.append(row)
     out["dd"] = dd
     if not dd:
         out["dd_reading"] = "부도 거리를 계산하지 못했습니다."
@@ -417,12 +554,24 @@ def _dd_block(series, friday, prior, sec, prices, news, out):
         text += " 4주 전과 같습니다."
     else:
         text += f" 4주 전 {low['prior']:.2f}에서 {'낮아졌습니다' if low['dd'] < low['prior'] else '높아졌습니다'}."
+    wide = [r for r in dd if "dd_lease" in r]
+    if wide:
+        w = min(wide, key=lambda r: r["dd_lease"])
+        text += f" 리스 부채까지 빚으로 보면 {w['name']}의 값은 {w['dd_lease']:.2f}입니다."
     out["dd_reading"] = text
     cds = next((x for x in news["items"] if x["key"] == low["key"] and x["cds_bp"] is not None and x["fresh"]), None)
     if cds:  # kept apart: it restates a news report read by the model, which the page marks
         day = pd.Timestamp(cds["date"])
-        out["dd_reading_cds"] = (f"{day.month}월 {day.day}일 보도에 따르면 {names[low['key']]} 5년 CDS는 {cds['cds_bp']:.0f}bp"
-                                 + ("로, 보도 당시 사상 최고였습니다." if cds["record_high"] else "였습니다."))
+        say = (f"{day.month}월 {day.day}일 보도에 따르면 {names[low['key']]} 5년 CDS는 {_bpnum(cds['cds_bp'])}bp"
+               + ("로, 보도 당시 사상 최고였습니다." if cds["record_high"] else "였습니다."))
+        if not cds["confirmed"]:
+            say += " 숫자의 자료 제공처를 밝히지 않은 보도입니다."
+        elif cds.get("newer"):
+            n = cds["newer"]
+            d2 = pd.Timestamp(n["date"])
+            say += (f" 자료 제공처를 밝히지 않은 더 최근 보도({d2.month}월 {d2.day}일)는 {_bpnum(n['cds_bp'])}bp"
+                    + ("(사상 최고)" if n["record_high"] else "") + "라고 적었습니다.")
+        out["dd_reading_cds"] = say
 
 
 def _bbb_block(friday, prior, fridays, fred, out):
@@ -460,7 +609,8 @@ def build(series, friday, fred, yahoo, points=None, live=False):
     if warn:
         out["warnings"].append(warn)
     out["sec_updated"] = sec.get("updated")
-    _capex_block(sec, out)
+    manual = load_manual()
+    _capex_block(sec, manual, out)
 
     prices = {}
     for key, name, ticker, _ in COMPANIES:
@@ -477,7 +627,7 @@ def build(series, friday, fred, yahoo, points=None, live=False):
     if news.get("skipped"):
         out["warnings"].append(f"형식이 맞지 않는 보도 항목 {news['skipped']}개를 뺐습니다")
     out["news"] = news
-    _dd_block(series, friday, prior, sec, prices, news, out)
+    _dd_block(series, friday, prior, sec, manual, prices, news, out)
     _stocks_block(series, friday, prior, fridays, prices, out)
     _bbb_block(friday, prior, fridays, fred, out)
     return out

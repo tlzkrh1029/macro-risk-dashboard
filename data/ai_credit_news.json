@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-09",
- "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written weekly by the scheduled task from news; only numbers stated in a linked source.",
+ "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written by the scheduled task from news; only numbers stated in a linked source. items: per company, the newest report that names its data provider (confirmed: true) and, if newer, the newest report that does not (confirmed: false). alerts: the level of the last [AI 신용 알림] per company, so a record high is announced again only when it is 10% higher.",
  "items": [
   {
    "key": "orcl",
@@ -9,7 +9,8 @@
    "record_high": true,
    "source": "Tilt",
    "url": "https://tilt.now/news/story/2026-12-07-oracles-5-year-cds-hits-record-399-7-bps-as-ai-credit-risk-3rbzcbjeyqfnhebfyswvo6rs4",
-   "note": "12월 7일 오라클 5년 CDS가 사상 최고인 399.7bp로 치솟았다고 적었습니다. 데이터 출처는 밝히지 않았습니다."
+   "note": "12월 7일 오라클 5년 CDS가 사상 최고인 399.7bp로 치솟았다고 적었습니다. 데이터 출처는 밝히지 않았습니다.",
+   "confirmed": false
   },
   {
    "key": "avgo",
@@ -18,7 +19,8 @@
    "record_high": false,
    "source": "Groundbreaker (Bloomberg 자료)",
    "url": "https://www.groundbrkr.com/p/mark-to-swap-how-the-market-is-mispricing",
-   "note": "11월 17~19일 종가 기준 5년 선순위 CDS가 179bp라고 적었습니다(블룸버그). 사상 최고라고 하지는 않았습니다."
+   "note": "11월 17~19일 종가 기준 5년 선순위 CDS가 179bp라고 적었습니다(블룸버그). 사상 최고라고 하지는 않았습니다.",
+   "confirmed": true
   },
   {
    "key": "nvda",
@@ -27,9 +29,26 @@
    "record_high": false,
    "source": "CNBC",
    "url": "https://www.cnbc.com/2026/12/08/nvidia-credit-rating-jensen-huang.html",
-   "note": "12월 8일 5년 CDS가 135.675bp로 일주일 전보다 약 7% 올랐다고 적었습니다. 11월 20일 종가 146bp보다 낮고 사상 최고라고 하지는 않았습니다."
+   "note": "12월 8일 5년 CDS가 135.675bp로 일주일 전보다 약 7% 올랐다고 적었습니다. 11월 20일 종가 146bp보다 낮고 사상 최고라고 하지는 않았습니다.",
+   "confirmed": true
+  },
+  {
+   "key": "orcl",
+   "cds_bp": 377,
+   "date": "2026-12-01",
+   "record_high": false,
+   "confirmed": true,
+   "source": "TipRanks (S&P Global Market Intelligence 자료)",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-stock-orcl-looks-cheap-205600194.html",
+   "note": "S&P Global Market Intelligence 자료를 인용해 11월 25일 5년 CDS가 377bp였다고 적었습니다. 본문에서 사상 최고라고 하지는 않았습니다."
   }
  ],
+ "alerts": {
+  "orcl": {
+   "cds_bp": 399.7,
+   "date": "2026-12-07"
+  }
+ },
  "events": [
   {
    "date": "2026-12-07",

@@ -1,0 +1,24 @@
+{
+ "note": "Facts from filings that the SEC companyfacts API does not carry, each with its source link. Kept by hand and by the AI credit refresh task when a new 10-Q or 10-K is out. lease: operating + finance lease liabilities on the balance sheet (used only when the SEC cache has none for the same day). uncommenced: lease commitments signed but not yet on the balance sheet. notes: what a reader of step 1 should know about the cash flow figures.",
+ "companies": {
+  "orcl": {
+   "lease": {
+    "value": 43806000000,
+    "date": "2026-08-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001341439/000119312526389274/orcl-20260831.htm"
+   },
+   "uncommenced": {
+    "value": 288000000000,
+    "date": "2026-08-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001341439/000119312526389274/orcl-20260831.htm"
+   },
+   "notes": [
+    {
+     "date": "2026-08-31",
+     "text": "2026년 6~8월 분기의 영업현금흐름 231억 달러에는 금융 요소가 큰 고객 선수금 114억 달러가 들어 있습니다. 선수금을 빼면 이 분기의 설비투자 ÷ 영업현금흐름은 약 244%입니다.",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001341439/000119312526389274/orcl-20260831.htm"
+    }
+   ]
+  }
+ }
+}
