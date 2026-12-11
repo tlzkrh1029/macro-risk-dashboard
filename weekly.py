@@ -44,13 +44,13 @@ TREASURY_FIELDS = {  # the three FRED (H.15) series that arrive a business day l
 }
 ALIGNED = ("dgs10", "dgs2", "dfii10", "t10yie")  # one Treasury close: always read on a day all four have
 SCORE_ROWS = ROOT / "data" / "scorecard_rows.json"
-RULE_VERSION = "2026-12-10"  # verdict thresholds of 2026-10-15 plus the caution flags; bump it when either changes
+RULE_VERSION = "2026-12-11"  # verdict thresholds of 2026-10-15; caution mark as narrowed on 2026-12-11. Bump it when either changes
 CLOSE_HOUR_ET = 17   # a weekday's close counts from 17:00 New York time; Yahoo serves the unfinished bar before that
 HISTORY_WEEKS = 12   # verdict strip on the page
 SPARK_WEEKS = 13     # weekly points per sparkline
 LONG_WEEKS = 12      # the second, slower look at every indicator: change over 12 weeks (the sparkline's span)
-RECENT_WEEKS = 4     # a verdict other than 안정 this many Fridays back still marks today's 안정
-CUM_MIN = 2          # this many indicators past the threshold width over LONG_WEEKS also mark it
+RECENT_WEEKS = 4     # scored as a candidate only: a verdict other than 안정 this many Fridays back
+CUM_MIN = 1          # this many indicators past their threshold width over LONG_WEEKS put the caution mark on a 안정
 YAHOO_DAYS = 1300    # enough to recompute the rule back to when FRED's HY OAS history starts
 REGIME_BP = 15       # 10y 4-week move that counts as a direction for the regime label
 SCORE_WEEKS = 8      # scorecard: what happened in the 8 weeks after each verdict
@@ -75,8 +75,11 @@ OUTCOME = ("spx", "S&P 500", "", "yahoo", "^GSPC")  # scorecard only, not an ind
 BTC = ("btc", "비트코인", "", "yahoo", "BTC-USD")    # scorecard only, optional: one more outcome column
 SLOPE = ("slope", "10년 − 2년", "장단기 금리 차이(곡선 기울기)")  # derived reference line, not ranked
 PLAIN = {"move": "채권 변동성", "hy": "신용", "vix": "주식 변동성", "dxy": "달러"}
-FLAG_LABELS = {"recent": f"해제 후 {RECENT_WEEKS}주 이내", "rate": f"10년물 {REGIME_BP}bp 이상 변동",
-               "cum": f"{LONG_WEEKS}주 변화 기준 초과 {CUM_MIN}개 이상"}  # why a 안정 reading still deserves a second look
+FLAG_LABELS = {"cum": f"{LONG_WEEKS}주 변화 기준 초과 {CUM_MIN}개 이상", "recent": f"해제 후 {RECENT_WEEKS}주 이내",
+               "rate": f"10년물 {REGIME_BP}bp 이상 변동"}  # the facts scored beside a 안정 verdict
+# Which of them put the mark on a 안정 verdict. The first real scorecard (144 weeks, 2026-12-11) showed no difference
+# in what followed for "recent" and "rate", so they are still scored as candidates but mark nothing.
+CAUTION_KEYS = ("cum",)
 REGIMES = {  # (10y direction, any transmission indicator over?) -> (name, meaning)
     ("상승", True): ("금리발 전이", "10년 금리가 오르면서 그 충격이 위험자산으로 번지고 있습니다."),
     ("횡보", True): ("금리 외 요인", "10년 금리는 크게 움직이지 않았는데 위험자산 쪽 지표가 기준을 넘었습니다."),
@@ -310,11 +313,11 @@ def _moved(v):
 
 
 def explain(rec):
-    """Two to nine plain sentences for a non-expert, built only from rec's numbers.
+    """Two to eight plain sentences for a non-expert, built only from rec's numbers.
 
     Interpretation (is it a rate shock spreading?) is left to the regime line; these sentences only report:
     the 10y move and its parts, the 2y and the term premium when they lead, the curve slope when it moved,
-    the transmission indicators against their thresholds, then the slower 12-week look and a recent release.
+    the transmission indicators against their thresholds, then the slower 12-week look.
     """
     rate = {r["key"]: r for r in rec["rates"]}
     t, real, be = round(rec["total"]["change_bp"]), round(rate["dfii10"]["change_bp"]), round(rate["t10yie"]["change_bp"])
@@ -398,10 +401,6 @@ def explain(rec):
             out.append(f"4주 변화로는 기준 아래인 {names}도 {LONG_WEEKS}주 전과 비교하면 기준 폭을 넘게 올라 있습니다.")
         else:
             out.append(f"다만 {LONG_WEEKS}주 전과 비교하면 {names}{'이' if _final(plain[-1]) else '가'} 기준 폭을 넘게 올라 있습니다.")
-    recent = next((f for f in rec["flags"] if f["key"] == "recent"), None)
-    if recent and not over:
-        d = pd.Timestamp(recent["d"])
-        out.append(f"{d.month}월 {d.day}일 주에 기준을 넘은 지표가 있었으므로, 기준 아래로 내려온 지 {RECENT_WEEKS}주가 지나지 않았습니다.")
     if rec["provisional"] and rec["live"]:
         out.append("일부 지표는 기준일 값이 없어 그 전 거래일 값을 썼습니다. 아직 발표되지 않은 값이라면, 발표된 뒤 다시 갱신할 때 숫자와 판정이 바뀔 수 있습니다.")
     elif rec["provisional"]:
@@ -542,18 +541,20 @@ def compute(series, friday, live=False):
     rec["verdict"] = verdict_of(rec["hits"])
     rec["regime"] = regime_of(rec["total"]["change_bp"], rec["hits"])
     rec["flags"] = caution_flags(series, rec, friday)
-    rec["caution"] = rec["verdict"] == "안정" and bool(rec["flags"])
+    reasons = [f["text"] for f in rec["flags"] if f["key"] in CAUTION_KEYS]
+    rec["caution"] = rec["verdict"] == "안정" and bool(reasons)
+    rec["reasons"] = reasons if rec["caution"] else []
     rec["reading"] = explain(rec)
     return rec
 
 
 def caution_flags(series, rec, friday):
-    """Why a reading deserves a second look even when no indicator is over its 4-week threshold.
-
-    Three plain facts, none of them part of the verdict: a verdict other than 안정 in the last four Fridays
+    """Facts scored beside a verdict, none of them part of it: a verdict other than 안정 in the last four Fridays
     (the 4-week change falls back under its threshold as soon as the base week itself is high), a 10y move of
     REGIME_BP or more, and CUM_MIN or more indicators whose 12-week change is past the threshold width.
-    The scorecard keeps score of each, so a flag that tells nothing can be dropped on evidence.
+
+    Only the keys in CAUTION_KEYS put the 유의 mark on a 안정 verdict; the scorecard keeps score of every one,
+    so a reason can be added to the mark, or taken off it, on evidence.
     """
     flags = []
     last = friday_of(friday) if rec["live"] else friday - timedelta(weeks=1)
@@ -672,6 +673,11 @@ def save_rows(rows):
         pass
 
 
+def _marked(row):
+    """Does a scored week carry the caution mark (a 안정 verdict with a reason from CAUTION_KEYS)?"""
+    return row["verdict"] == "안정" and any(k in CAUTION_KEYS for k in row["flags"])
+
+
 def _share(rows, field):
     return sum(r[field] for r in rows) / len(rows) * 100 if rows else None
 
@@ -690,8 +696,8 @@ def _episodes(rows, field):
             events.append(r)
         last = day
     return {"n": len(events),
-            "calm": sum(r["verdict"] == "안정" and not r["flags"] for r in events),
-            "caution": sum(r["verdict"] == "안정" and bool(r["flags"]) for r in events),
+            "calm": sum(r["verdict"] == "안정" and not _marked(r) for r in events),
+            "caution": sum(_marked(r) for r in events),
             "alert": sum(r["verdict"] != "안정" for r in events)}
 
 
@@ -701,7 +707,7 @@ def scorecard(series, friday, save=False):
     Starts where FRED's HY OAS history (a rolling 3 years) allows the full 4-indicator rule; weeks scored on
     earlier runs and since slid out of that window come from data/scorecard_rows.json.
     """
-    base = {"weeks": SCORE_WEEKS, "dd_cut": SCORE_DD, "hy_cut": SCORE_HY, "btc_cut": SCORE_BTC}
+    base = {"weeks": SCORE_WEEKS, "dd_cut": SCORE_DD, "hy_cut": SCORE_HY, "btc_cut": SCORE_BTC, "mark": list(CAUTION_KEYS)}
     if series.get("spx") is None:
         return dict(base, error="spx", summary=[], recent=[], skipped=0, by_flag=[], variants=[], misses=None, episodes=None,
                     kept=0, **{"from": None, "to": None})
@@ -718,10 +724,15 @@ def scorecard(series, friday, save=False):
     rows = merge_rows(fresh, stored_rows())
     if save and fresh:
         save_rows(rows)
+    return dict(base, skipped=skipped, kept=len(rows) - len(fresh), **summarize(rows))
+
+
+def summarize(rows):
+    """The scorecard's tables from scored weeks alone: what followed each verdict, each reason, each candidate."""
     calm = [r for r in rows if r["verdict"] == "안정"]
     groups = [("안정", "안정", calm, False),
-              ("안정", "유의 없음", [r for r in calm if not r["flags"]], True),
-              ("안정", "유의", [r for r in calm if r["flags"]], True),
+              ("안정", "유의 없음", [r for r in calm if not _marked(r)], True),
+              ("안정", "유의", [r for r in calm if _marked(r)], True),
               ("경계", "경계", [r for r in rows if r["verdict"] == "경계"], False),
               ("스트레스", "스트레스", [r for r in rows if r["verdict"] == "스트레스"], False),
               ("전체", "전체", rows, False)]
@@ -737,17 +748,19 @@ def scorecard(series, friday, save=False):
     by_flag = []
     for key in FLAG_LABELS:
         sub = [r for r in calm if key in r["flags"]]
-        by_flag.append({"key": key, "label": FLAG_LABELS[key], "n": len(sub),
+        by_flag.append({"key": key, "label": FLAG_LABELS[key], "used": key in CAUTION_KEYS, "n": len(sub),
                         "fell": _share(sub, "fell"), "credit": _share(sub, "credit")})
     # Candidates scored on the 안정 weeks: definitions of the caution mark, and two changes to the rule itself.
     # Each row sets the weeks a candidate would single out beside the rest, so one that tells nothing shows as such.
     variants = []
-    tests = [(f"해제 후 {RECENT_WEEKS}주 이내", lambda r: "recent" in r["flags"]),
+    h12 = lambda r: r.get("h12") or 0  # noqa: E731
+    now = lambda n: "(현재 유의 기준)" if CAUTION_KEYS == ("cum",) and n == CUM_MIN else ""  # noqa: E731
+    tests = [(f"{LONG_WEEKS}주 변화 기준 초과 1개 이상{now(1)}", lambda r: h12(r) >= 1),
+             (f"{LONG_WEEKS}주 변화 기준 초과 2개 이상{now(2)}", lambda r: h12(r) >= 2),
+             (f"해제 후 {RECENT_WEEKS}주 이내", lambda r: "recent" in r["flags"]),
              (f"10년물 {REGIME_BP}bp 이상 변동", lambda r: "rate" in r["flags"]),
-             (f"{LONG_WEEKS}주 변화 기준 초과 1개 이상", lambda r: (r.get("h12") or 0) >= 1),
-             (f"{LONG_WEEKS}주 변화 기준 초과 {CUM_MIN}개 이상", lambda r: (r.get("h12") or 0) >= CUM_MIN),
-             (f"해제 직후 또는 {LONG_WEEKS}주 {CUM_MIN}개 이상", lambda r: "recent" in r["flags"] or (r.get("h12") or 0) >= CUM_MIN),
-             ("셋 중 하나라도(현재 유의 기준)", lambda r: bool(r["flags"])),
+             (f"{LONG_WEEKS}주 2개 이상, 해제 후 {RECENT_WEEKS}주 이내, 10년물 변동 중 하나라도(2026-12-10의 첫 기준)",
+              lambda r: h12(r) >= 2 or "recent" in r["flags"] or "rate" in r["flags"]),
              ("규칙 후보: 직전 주가 경계 이상이면 유지", lambda r: (r.get("prev") or 0) >= 1),
              (f"규칙 후보: {LONG_WEEKS}주 저점 대비 기준 초과", lambda r: (r.get("low") or 0) >= 1)]
     for label, test in tests:
@@ -758,12 +771,11 @@ def scorecard(series, friday, save=False):
     for field in ("fell", "credit"):
         hit = [r for r in rows if r[field]]
         misses[field] = {"n": len(hit),
-                         "calm": sum(r["verdict"] == "안정" and not r["flags"] for r in hit),
-                         "caution": sum(r["verdict"] == "안정" and bool(r["flags"]) for r in hit),
+                         "calm": sum(r["verdict"] == "안정" and not _marked(r) for r in hit),
+                         "caution": sum(_marked(r) for r in hit),
                          "alert": sum(r["verdict"] != "안정" for r in hit)}
-    return dict(base, summary=summary, recent=rows[-6:], skipped=skipped, by_flag=by_flag, variants=variants, misses=misses,
+    return dict(summary=summary, recent=rows[-6:], by_flag=by_flag, variants=variants, misses=misses,
                 episodes={"fell": _episodes(rows, "fell"), "credit": _episodes(rows, "credit")},
-                kept=len(rows) - len(fresh),
                 **{"from": rows[0]["d"] if rows else None, "to": rows[-1]["d"] if rows else None})
 
 
@@ -797,8 +809,8 @@ def render_text(rec):
                      f"{'■' if r['over'] else '□'} (기준 +{r['threshold']}%)     {slow}")
     lines.append(f"→ 판정: {rec['verdict']}{'(유의)' if rec['caution'] else ''} ({rec['hits']}/4)"
                  f" · {LONG_WEEKS}주 변화가 기준 폭을 넘은 지표 {rec['hits12']}/4 (▲)")
-    for f in rec["flags"]:
-        lines.append(f"  유의: {f['text']}")
+    for text in rec["reasons"]:
+        lines.append(f"  유의: {text}")
     g = rec["regime"]
     lines.append(f"→ 국면: {g['name']} (10년물 {_bp(t['change_bp'])}, 기준을 넘은 전이 지표 {rec['hits']}개)")
     s = rec.get("score")
@@ -806,7 +818,7 @@ def render_text(rec):
         lines += ["", f"[점검] {SCORE_WEEKS}주 전 {s['d']} 판정: 결과 데이터가 아직 다 나오지 않아 다음 갱신 때 채점합니다"]
     elif s:
         dd = "0.0%" if s["dd"] == 0 else f"{s['dd']:.1f}%"
-        lines += ["", f"[점검] {SCORE_WEEKS}주 전 {s['d']} 판정: {s['verdict']}{'(유의)' if s['verdict'] == '안정' and s['flags'] else ''}"
+        lines += ["", f"[점검] {SCORE_WEEKS}주 전 {s['d']} 판정: {s['verdict']}{'(유의)' if _marked(s) else ''}"
                       f" ({s['hits']}/4), 국면: {s['regime']}",
                   f"이후 {SCORE_WEEKS}주 S&P 500 최대 낙폭 {dd}{' ■' if s['fell'] else ''}, "
                   f"HY OAS 최대 확대 {s['hy']}bp{' ■' if s['credit'] else ''} "
@@ -893,7 +905,7 @@ def build_page(series, rec, day):
     def cell(h, is_live):
         return {"d": h["friday"], "hits": h["hits"], "verdict": h["verdict"], "regime": h["regime"]["name"],
                 "over": [r["label"] for r in h["spread"] if r["over"]], "cause": h["cause"], "live": is_live,
-                "caution": h["caution"], "flags": [f["text"] for f in h["flags"]], "hits12": h["hits12"]}
+                "caution": h["caution"], "flags": h["reasons"], "hits12": h["hits12"]}
 
     history = []
     for k in range(HISTORY_WEEKS - (2 if live else 1), -1, -1):  # likewise the strip: its last cell is the day

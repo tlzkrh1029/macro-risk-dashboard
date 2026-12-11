@@ -102,19 +102,26 @@ def test_caution_flags():
     s["dxy"] = pd.Series([100.0] * (len(idx) - 45) + [103.5] * 45, index=idx)   # stepped up 9 weeks ago: flat over 4 weeks
     rec = w.compute(s, f)
     assert rec["verdict"] == "안정" and rec["hits12"] == 2, (rec["hits"], rec["hits12"], [r["change12_pct"] for r in rec["spread"]])
-    assert [x["key"] for x in rec["flags"]] == ["cum"] and rec["caution"]
+    assert [x["key"] for x in rec["flags"]] == ["cum"] and rec["caution"] and len(rec["reasons"]) == 1
     assert any("신용(+23%)과 달러(+3.5%)가 기준 폭을 넘게" in line for line in rec["reading"]), rec["reading"]
-    one = w.compute(dict(calm, hy=pd.Series(grind, index=idx)), f)             # one name alone: its own particle
-    assert one["hits12"] == 1 and not one["caution"] and any("신용(+23%)이 기준 폭을 넘게" in line for line in one["reading"]), one["reading"]
-    # a 10y move of 15bp or more with nothing else over
+    assert "안정(유의)" in w.render_text(rec) and "  유의: 12주 전과 비교하면" in w.render_text(rec)
+    one = w.compute(dict(calm, hy=pd.Series(grind, index=idx)), f)             # one indicator is enough for the mark
+    assert one["hits12"] == 1 and one["caution"] and any("신용(+23%)이 기준 폭을 넘게" in line for line in one["reading"]), one["reading"]
+    # a 10y move of 15bp or more with nothing else over: scored as a candidate, marks nothing
     s = dict(calm, dgs10=flat(5.2, 5.0, idx), dfii10=flat(3.1, 2.9, idx))
     rec = w.compute(s, f)
     assert [x["key"] for x in rec["flags"]] == ["rate"] and rec["regime"]["name"] == "질서 있는 금리 상승"
-    # over two weeks ago, back under now: the verdict returns to 안정, the flag remembers
+    assert not rec["caution"] and rec["reasons"] == [] and "유의" not in w.render_text(rec)
+    # over two weeks ago, back under now: the verdict returns to 안정; the candidate is scored, the mark stays off
     spike = pd.Series([20.0] * (len(idx) - 20) + [30.0] * 10 + [20.0] * 10, index=idx)
     s = dict(calm, vix=spike)
     rec = w.compute(s, f)
     assert rec["verdict"] == "안정" and [x["key"] for x in rec["flags"]] == ["recent"], rec["flags"]
+    assert not rec["caution"] and not any("지나지 않았습니다" in line for line in rec["reading"])
+    # a verdict other than 안정 never carries the mark or its lines, whatever the 12-week look says
+    s = dict(calm, hy=pd.Series(grind, index=idx), vix=flat(27.0, 20.0, idx))
+    rec = w.compute(s, f)
+    assert rec["verdict"] == "경계" and rec["hits12"] == 2 and not rec["caution"] and "유의" not in w.render_text(rec)
 
 
 def test_alignment_and_treasury():
@@ -161,10 +168,15 @@ def test_scorecard_and_page():
     for field in ("fell", "credit"):
         m = sc["misses"][field]
         assert m["calm"] + m["caution"] + m["alert"] == m["n"] and sc["episodes"][field]["n"] <= m["n"]
+    assert w.summarize([])["summary"][-1]["n"] == 0 and w.summarize([])["recent"] == []   # nothing scored yet: empty tables, no error
     # candidates are scored on the 안정 weeks only, each as "the weeks it singles out" beside the rest
     calm = by[("안정", "안정")]["n"]
-    assert len(sc["variants"]) == 8 and all(v["n"] + v["rest_n"] == calm for v in sc["variants"])
+    assert len(sc["variants"]) == 7 and all(v["n"] + v["rest_n"] == calm for v in sc["variants"])
     assert sum(v["label"].startswith("규칙 후보") for v in sc["variants"]) == 2
+    assert sum("현재 유의 기준" in v["label"] for v in sc["variants"]) == 1 and sc["mark"] == ["cum"]
+    # the mark is the 12-week reason alone: its table row, the summary's 유의 row and the first candidate agree
+    used = [x for x in sc["by_flag"] if x["used"]]
+    assert len(used) == 1 and used[0]["n"] == by[("안정", "유의")]["n"] == sc["variants"][0]["n"]
     # weeks that slid out of FRED's window come back from the stored file, and only under the same rule
     kept = json.loads(w.SCORE_ROWS.read_text())
     assert kept["rule"] == w.RULE_VERSION and len(kept["rows"]) == by[("전체", "전체")]["n"]

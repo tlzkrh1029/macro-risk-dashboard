@@ -196,6 +196,7 @@ table.score-table { min-width: 0; }
 .score-table th { white-space: normal; vertical-align: bottom; font-size: 12px; word-break: keep-all; }
 .score-table td.v { word-break: keep-all; }
 .score-table .rg { display: block; font-size: 12px; color: var(--muted); margin-left: 15px; }
+.score-table .role { display: block; font-size: 12px; color: var(--muted); }
 .score-table td.v, .score-table th.v { font-family: var(--font-body); text-align: left; }
 .sw-s { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 6px; vertical-align: 0; }
 .share { display: inline-grid; grid-template-columns: 3.4em 52px; gap: 6px; align-items: center; justify-content: end; }
@@ -462,7 +463,7 @@ footer .full { grid-column: 1 / -1; }
     <p class="score-miss" id="score-miss" hidden></p>
     <div class="score-grid" id="score-extra" hidden>
       <div id="score-flags-box">
-        <h3>안정 판정을 유의 사유별로 본 이후 8주</h3>
+        <h3>안정 판정을 유의 기준과 후보 사유로 본 이후 8주</h3>
         <div class="table-wrap"><table class="score-table" id="score-flags"></table></div>
       </div>
       <div id="score-btc-box" hidden>
@@ -490,7 +491,7 @@ footer .full { grid-column: 1 / -1; }
 
   <section class="guide" aria-labelledby="h-guide">
     <h2 id="h-guide">해설: 지표 8개와 읽는 법</h2>
-    <p class="lead">이 대시보드는 한 가지 질문에 답합니다. 미국 금리가 왜 움직이고, 그 충격이 위험자산으로 번지고 있는가? 질문의 앞 절반은 금리 지표 4개가, 뒤 절반은 전이 지표 4개가 맡습니다. 판정은 4주 변화만 보므로, 여러 달에 걸쳐 쌓인 변화와 최근에 기준을 넘었던 일은 12주 변화와 유의 표기가 따로 알려 줍니다. 판정 아래의 국면 이름과 해설 문장은 같은 숫자를 쉬운 말로 다시 읽은 것이고, 성적표는 지난 판정 뒤에 실제로 무슨 일이 있었는지 확인하는 칸입니다.</p>
+    <p class="lead">이 대시보드는 한 가지 질문에 답합니다. 미국 금리가 왜 움직이고, 그 충격이 위험자산으로 번지고 있는가? 질문의 앞 절반은 금리 지표 4개가, 뒤 절반은 전이 지표 4개가 맡습니다. 판정은 4주 변화만 보므로, 여러 달에 걸쳐 쌓인 변화는 12주 변화와 유의 표기가 따로 알려 줍니다. 판정 아래의 국면 이름과 해설 문장은 같은 숫자를 쉬운 말로 다시 읽은 것이고, 성적표는 지난 판정 뒤에 실제로 무슨 일이 있었는지 확인하는 칸입니다.</p>
     <div class="guide-cols">
       <div>
         <h3>금리: 10년 금리를 원인별로 나눈 조각</h3>
@@ -538,7 +539,7 @@ footer .full { grid-column: 1 / -1; }
         <li>국면 이름은 예측 신호가 아니라 읽기 도구입니다. 2026년 10월에 2008년 이후 데이터(HY OAS는 당시 FRED가 제공한 2023년 10월부터)로 계산했을 때, 기준을 넘은 전이 지표가 있는 세 국면(금리발 전이, 금리 외 요인, 금리 하락 속 전이) 사이에는 이후 8주 주가 하락 빈도가 크게 다르지 않았습니다.</li>
         <li>DXY는 유로 비중이 57.6%라서 달러 전반을 대표하기에는 한계가 있습니다.</li>
         <li>10년물, 2년물, 10년 실질은 FRED에 다음 영업일에 올라옵니다. 그 전에 만든 화면은 재무부가 당일 공개하는 일별 금리 자료로 그날 값을 채웁니다. 재무부 자료도 받지 못하면 금리 네 줄(10년물, 2년물, 10년 실질, 10년 BE)을 모두 나온 가장 최근 날짜로 맞추고 그 날짜를 표 머리에 적으므로, '실질 + BE'는 언제나 10년물과 같습니다. 기간프리미엄과 HY OAS는 하루 늦게 나오며, 다른 날짜의 값에는 이름 옆에 날짜를 붙입니다.</li>
-        <li>유의 표기는 판정이 아닙니다. 판정 규칙과 경계 기준은 그대로이고, 성적표가 유의 사유마다 이후 8주를 따로 채점합니다. 차이가 없는 사유는 뺍니다.</li>
+        <li>유의 표기는 판정이 아닙니다. 판정 규칙과 경계 기준은 그대로이고, 성적표가 유의가 붙은 주와 붙지 않은 주의 이후 8주를 따로 채점합니다. 차이가 확인되지 않으면 표기를 없애고 12주 변화 숫자만 남깁니다.</li>
       </ul>
     </div>
   </section>
@@ -733,7 +734,7 @@ function render(d) {
   }
 
   /* Verdict band. The verdict is the 4-week rule alone; 유의 only marks a 안정 that has a reason to look twice */
-  const flags = d.flags || [];
+  const reasons = d.reasons || (d.flags || []).map(x => x.text);  /* pages built before 2026-12-11 carried every flag as a reason */
   const sw = document.getElementById("state-sw");
   sw.style.background = STATUS[d.verdict];
   document.getElementById("state-label").textContent = d.verdict;
@@ -744,7 +745,7 @@ function render(d) {
     document.getElementById("state-caution").hidden = false;
     const box = document.getElementById("flags");
     box.append(el("li", "head", "안정이지만 유의할 점"));
-    flags.forEach(x => box.append(el("li", "item", x.text)));
+    reasons.forEach(t => box.append(el("li", "item", t)));
     box.hidden = false;
   }
   const top = d.rates.filter(r => r.rank && r.rank <= 2).sort((a, b) => a.rank - b.rank);
@@ -913,6 +914,8 @@ function render(d) {
     return v;
   };
   const fellHead = `S&P ${Math.abs(sc.dd_cut)}% 이상 하락`, hyHead = `HY ${sc.hy_cut}bp 이상 확대`;
+  const MARK = sc.mark || ["cum", "recent", "rate"];  /* which scored reasons put 유의 on a 안정; older pages marked on any of the three */
+  const marked = r => r.verdict === "안정" && (r.flags || []).some(k => MARK.includes(k));
   const stbody = headRow(document.getElementById("score-sum"), [["판정", "v"], ["주"], [fellHead], [hyHead], ["S&P 낙폭 중앙값"]]);
   sc.summary.forEach(s => {
     const tr = el("tr", (s.verdict === "전체" ? "total-row" : "") + (s.sub ? " sub" : ""));
@@ -928,7 +931,7 @@ function render(d) {
     const tr = el("tr");
     const v = el("td", "v");
     const dot = el("span", "sw-s"); dot.style.background = STATUS[r.verdict];
-    v.append(dot, r.verdict + (r.verdict === "안정" && r.flags && r.flags.length ? "(유의)" : ""), el("span", "rg", r.regime));
+    v.append(dot, r.verdict + (marked(r) ? "(유의)" : ""), el("span", "rg", r.regime));
     const day = el("td", null, r.d.slice(2).replaceAll("-", "."));
     day.title = r.d;
     tr.append(day, v, el("td", r.fell ? "hit" : null, fmtDd(r.dd)), el("td", r.credit ? "hit" : null, fmtWiden(r.hy)));
@@ -952,13 +955,16 @@ function render(d) {
   }
   const calmRow = sc.summary.find(s => s.verdict === "안정" && !s.sub);
   if (sc.by_flag && sc.by_flag.length && calmRow && calmRow.n) {
-    const ftbody = headRow(document.getElementById("score-flags"), [["유의 사유", "v"], ["주"], [fellHead], [hyHead]]);
+    const ftbody = headRow(document.getElementById("score-flags"), [["사유", "v"], ["주"], [fellHead], [hyHead]]);
     const plain = sc.summary.find(s => s.sub && s.label === "유의 없음");
+    const role = x => (x.used == null ? "" : x.used ? " · 유의 기준" : " · 후보");  /* a candidate is scored but marks nothing */
     const rows = [...sc.by_flag.map(x => ({ ...x, cls: "" })),
       ...(plain ? [{ label: "유의 없음(비교)", n: plain.n, fell: plain.fell, credit: plain.credit, cls: "total-row" }] : [])];
     rows.forEach(x => {
       const tr = el("tr", x.cls || null);
-      tr.append(el("td", "v", x.label), el("td", null, few(x.n)),
+      const name = el("td", "v", x.label);
+      if (role(x)) name.append(el("span", "role", role(x).slice(3)));
+      tr.append(name, el("td", null, few(x.n)),
         shareCell(x.fell, all8.fell, `${x.label}: ${fellHead}`), shareCell(x.credit, all8.credit, `${x.label}: ${hyHead}`));
       ftbody.append(tr);
     });
@@ -1004,11 +1010,11 @@ function render(d) {
   /* Guide and rule text that depends on the rule's numbers */
   document.getElementById("guide-caution").textContent =
     `판정은 4주 전과 비교한 변화만 봅니다. 그래서 4주 전 값이 이미 높아져 있으면, 높은 수준이 이어져도 판정은 안정으로 돌아갑니다. ` +
-    `이를 보완하려고 모든 지표에 ${LW}주 변화를 함께 적고, 안정 판정에 다음 가운데 하나라도 해당하면 '유의'를 붙입니다. ` +
-    `직전 ${RW}개 금요일 안에 경계나 스트레스 판정이 있었을 때, 10년물이 4주 동안 ${d.regime_bp}bp 이상 움직였을 때, ` +
-    `전이 지표 ${CM}개 이상의 ${LW}주 변화가 경계 기준 폭을 넘었을 때입니다. 유의는 판정을 바꾸지 않으며, 성적표가 사유별로 맞았는지 채점합니다.`;
+    `이를 보완하려고 모든 지표에 ${LW}주 변화를 함께 적고, 안정 판정인데 전이 지표 ${CM}개 이상의 ${LW}주 변화가 경계 기준 폭을 넘으면 '유의'를 붙입니다. ` +
+    `그래서 표기가 없는 안정은 4주 변화와 ${LW}주 변화가 모두 기준 아래라는 뜻입니다. 유의는 판정을 바꾸지 않으며, 성적표가 유의가 붙은 주와 붙지 않은 주의 이후 8주를 따로 채점합니다. ` +
+    `'직전 ${RW}개 금요일 안에 경계 이상 판정이 있었음'과 '10년물이 4주 동안 ${d.regime_bp}bp 이상 움직였음'은 첫 성적표에서 이후 결과에 차이가 없어 유의 사유에서 뺐고, 후보로만 계속 채점합니다.`;
   document.getElementById("rule-caution").textContent =
-    `안정 판정에는, 직전 ${RW}개 금요일 안에 경계 이상이 있었거나, 10년물이 4주 동안 ${d.regime_bp}bp 이상 움직였거나, 전이 지표 ${CM}개 이상의 ${LW}주 변화가 기준 폭을 넘으면 '유의'를 붙입니다. 유의는 판정을 바꾸지 않습니다.`;
+    `안정 판정인데 전이 지표 ${CM}개 이상의 ${LW}주 변화가 기준 폭을 넘으면 '유의'를 붙입니다. 유의는 판정을 바꾸지 않습니다.`;
 
   /* Regime map in the guide; the current cell is outlined */
   const bp = d.regime_bp;
