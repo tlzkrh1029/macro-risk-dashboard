@@ -1339,7 +1339,7 @@ function wireRefresh(d, mcp, note) {
         await mcp.callTool(RF_SERVER, RF_TOOL, { trigger_id: ids[tab] });
         const now = Date.now();
         remember(now);
-        hold(now + RF_COOL_MIN * 60e3, `${rfClock(now)}에 새로고침을 시작했습니다. 보통 2~4분 안에 새 화면이 올라오고, 이 화면은 저절로 바뀝니다. 바뀌지 않으면 화면을 다시 열어 주세요.`, true);
+        hold(now + RF_COOL_MIN * 60e3, `${rfClock(now)}에 새로고침을 시작했습니다. 보통 5분 안에 새 화면이 올라오고, 이 화면은 저절로 바뀝니다. ${RF_COOL_MIN}분이 지나도 바뀌지 않으면 화면을 다시 열어 주세요.`, true);
       } catch (err) {
         const code = err && err.code;
         if (RF_GONE.includes(code)) { status.textContent = ""; box.hidden = true; rfMeta(d, tab, false); return; }
