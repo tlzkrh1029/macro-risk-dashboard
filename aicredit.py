@@ -173,6 +173,15 @@ def sec_company(cik, user_agent):
             "cash": {"value": cash["val"], "date": cash["end"]} if cash else None, "cashflow": _capex_ocf(g)}
 
 
+def _ua_problem(ua):
+    """Why a SEC_USER_AGENT value cannot be used, or None. The value is never printed: it holds an email address."""
+    if not ua.isascii() or not ua.isprintable():   # an HTTP header takes plain ASCII; a name in Hangul fails when it is sent
+        return "SEC_USER_AGENT 값에 영문·숫자·기호가 아닌 글자가 있어 SEC에 보낼 수 없습니다(이름은 영문으로 적습니다)"
+    if "@" not in ua:
+        return "SEC_USER_AGENT 값에 연락처 이메일 주소가 없습니다"
+    return None
+
+
 def load_sec():
     """Refresh from SEC when SEC_USER_AGENT is set; the cache file changes only when a value changes."""
     try:
@@ -189,9 +198,13 @@ def load_sec():
                 bad.append(name)
     ua = os.environ.get("SEC_USER_AGENT", "").strip()
     note = f"; 형식이 맞지 않아 뺀 공시 값: {', '.join(bad)}" if bad else ""
-    if not ua:
+    problem = _ua_problem(ua) if ua else None
+    if not ua or problem:
+        why = problem or "SEC 자동 갱신이 설정되지 않았습니다"
         if cache is None:
-            return {"companies": {}}, "저장된 SEC 공시 값이 없습니다"
+            return {"companies": {}}, f"{why}. 저장된 SEC 공시 값도 없습니다"
+        if problem:
+            return cache, f"{problem}. {cache.get('updated', '이전')}에 저장한 공시 값을 씁니다{note}"
         return cache, f"SEC 자동 갱신이 설정되지 않아 {cache.get('updated', '이전')}에 저장한 공시 값을 씁니다{note}"
     companies, failed, changed = dict((cache or {}).get("companies", {})), [], False
     for key, name, _, cik in COMPANIES:

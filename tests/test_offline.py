@@ -8,6 +8,7 @@ series stopping a business day early). The checks are about the logic, not about
 
 import json
 import math
+import os
 import random
 import sys
 import tempfile
@@ -213,6 +214,35 @@ def test_scorecard_and_page():
         assert (card.get("error") == "spx") == (drop == "spx")                      # without the S&P 500 only the scorecard goes
         if drop != "spx":
             assert (card["summary"][-1]["btc_n"] == 0) == (drop == "btc")           # without bitcoin only its column goes
+
+
+def test_sec_user_agent():
+    """The SEC contact setting: unset, unusable, and set (the fetch itself is a stand-in: no network here)."""
+    keep_env, keep_cache, keep_fetch = os.environ.get("SEC_USER_AGENT"), a.SEC_CACHE, a.sec_company
+    calls = []
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            a.SEC_CACHE = Path(tmp) / "sec.json"
+            a.SEC_CACHE.write_text(json.dumps({"updated": "2026-10-21", "companies": {}}))
+            a.sec_company = lambda cik, ua: calls.append((cik, ua)) or {"shares": 1, "shares_date": "2026-08-31", "debt": None, "lease": None, "cash": None, "cashflow": None}
+            os.environ.pop("SEC_USER_AGENT", None)
+            _, msg = a.load_sec()
+            assert "설정되지 않아" in msg and "2026-10-21" in msg and not calls
+            for bad, word in (("홍길동 name@example.com", "영문"), ("Gildong Hong", "이메일"), ("Gildong\tHong name@example.com", "영문")):
+                os.environ["SEC_USER_AGENT"] = bad
+                _, msg = a.load_sec()
+                assert word in msg and "2026-10-21" in msg and not calls, msg
+                assert "example.com" not in msg and "Gildong" not in msg       # the value itself is never shown
+            os.environ["SEC_USER_AGENT"] = "  Gildong Hong name@example.com  "
+            cache, msg = a.load_sec()
+            assert msg is None and len(calls) == len(a.COMPANIES) and all(ua == "Gildong Hong name@example.com" for _, ua in calls)
+            assert set(cache["companies"]) == {k for k, _, _, _ in a.COMPANIES} and json.loads(a.SEC_CACHE.read_text())["companies"]
+    finally:
+        a.SEC_CACHE, a.sec_company = keep_cache, keep_fetch
+        if keep_env is None:
+            os.environ.pop("SEC_USER_AGENT", None)
+        else:
+            os.environ["SEC_USER_AGENT"] = keep_env
 
 
 def test_aicredit():
