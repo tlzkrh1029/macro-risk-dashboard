@@ -77,6 +77,9 @@ SLOPE = ("slope", "10년 − 2년", "장단기 금리 차이(곡선 기울기)")
 PLAIN = {"move": "채권 변동성", "hy": "신용", "vix": "주식 변동성", "dxy": "달러"}
 FLAG_LABELS = {"cum": f"{LONG_WEEKS}주 변화 기준 초과 {CUM_MIN}개 이상", "recent": f"해제 후 {RECENT_WEEKS}주 이내",
                "rate": f"10년물 {REGIME_BP}bp 이상 변동"}  # the facts scored beside a 안정 verdict
+# The page's refresh buttons start these scheduled tasks through the viewer's Claude Code Remote connector (the artifact
+# declares that connector with fire_trigger alone). The ids change only if a task is deleted and made again.
+REFRESH_TASKS = {"weekly": "trig_01SAhru9EB33fdc2QQw44Hmy", "ai": "trig_01ABHEceSd7PWQZesNgNh7hz"}
 # Which of them put the mark on a 안정 verdict. The first real scorecard (144 weeks, 2026-12-11) showed no difference
 # in what followed for "recent" and "rate", so they are still scored as candidates but mark nothing.
 CAUTION_KEYS = ("cum",)
@@ -922,7 +925,7 @@ def build_page(series, rec, day):
                 scorecard=scorecard(series, friday, save=True), ai=ai,
                 regimes=[{"dir": d, "spreading": s, "name": n, "meaning": m} for (d, s), (n, m) in REGIMES.items()],
                 regime_bp=REGIME_BP, long_weeks=LONG_WEEKS, recent_weeks=RECENT_WEEKS, cum_min=CUM_MIN,
-                week_friday=str(friday.date()),
+                week_friday=str(friday.date()), refresh=REFRESH_TASKS,
                 built_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     template = (ROOT / "page" / "template.html").read_text()
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")  # news text from the web must not end the script

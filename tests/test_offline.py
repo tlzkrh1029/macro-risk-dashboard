@@ -203,6 +203,10 @@ def test_scorecard_and_page():
         html = w.build_page(cur, rec, day).read_text()
         data = json.loads(html[html.index("const DATA = ") + 13:html.index(";\n", html.index("const DATA = "))])
         assert data["verdict"] == rec["verdict"] and len(data["history"]) == w.HISTORY_WEEKS and len(data["spark"]["slope"]) == w.SPARK_WEEKS
+        # the page is one complete document (the platform no longer has to wrap it), and it names the tasks its buttons start
+        assert html.startswith("<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">") and html.endswith("</script>\n</body>\n</html>\n")
+        assert all(html.count(tag) == 1 for tag in ("<head>", "</head>", "<body>", "</body>", "<title>")) and "/*__DATA__*/null" not in html
+        assert data["refresh"] == w.REFRESH_TASKS and set(data["refresh"]) == {"weekly", "ai"} and all(v.startswith("trig_") for v in data["refresh"].values())
         assert (data["spark"]["acmtp10"] == []) == (drop == "acmtp10") and "error" not in data["ai"], data["ai"].get("error")
         assert all(len(r["reading"]) >= 2 for r in [rec])
         card = data["scorecard"]
