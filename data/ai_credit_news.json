@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-12",
+ "as_of": "2026-12-15",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written by the scheduled task from news; only numbers stated in a linked source. items: per company, the newest report that names its data provider (confirmed: true) and, if newer, the newest report that does not (confirmed: false). alerts: the level of the last [AI 신용 알림] per company, so a record high is announced again only when it is 10% higher.",
  "items": [
   {
@@ -50,6 +50,16 @@
   }
  },
  "events": [
+  {
+   "date": "2026-12-14",
+   "text": "TokenPost는 오라클 5년 CDS가 12월 4일 사상 최고 384.87bp를 기록한 뒤 며칠 만에 400bp를 넘었다고 보도했습니다. 400bp 돌파의 정확한 수치와 날짜는 없고 자료 제공처도 적혀 있지 않습니다.",
+   "url": "https://www.tokenpost.com/news/investing/74798"
+  },
+  {
+   "date": "2026-12-13",
+   "text": "Built to Tilt 뉴스레터는 오라클 CDS가 약 406bp로 1년 전 118bp에서 올랐다고 적었습니다. 만기와 날짜, 자료 제공처는 적혀 있지 않고 사상 최고라고 하지도 않았습니다.",
+   "url": "https://tiltmacro.substack.com/p/currents-and-crosswinds-12-13-26"
+  },
   {
    "date": "2026-12-10",
    "text": "GuruFocus는 오라클 부도 보호 비용이 일반 투기등급 채권의 가산금리를 넘어섰다고 보도했습니다. 수치와 만기, 자료 제공처는 적혀 있지 않습니다.",
