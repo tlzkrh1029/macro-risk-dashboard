@@ -1,16 +1,16 @@
 {
- "as_of": "2026-12-15",
+ "as_of": "2026-12-16",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written by the scheduled task from news; only numbers stated in a linked source. items: per company, the newest report that names its data provider (confirmed: true) and, if newer, the newest report that does not (confirmed: false). alerts: the level of the last [AI 신용 알림] per company, so a record high is announced again only when it is 10% higher.",
  "items": [
   {
    "key": "orcl",
-   "cds_bp": 420,
-   "date": "2026-12-08",
-   "record_high": true,
-   "source": "Global Eye 24",
-   "url": "https://globaleye24.com/news/oracle-credit-default-swaps-hit-record-420bp-4526",
-   "note": "오라클 5년 CDS가 20bp 오른 사상 최고 420bp로 마감했다고 적었습니다. AI 보조로 작성됐고 zerohedge의 X 게시물만 인용해 데이터 출처는 확인되지 않습니다.",
-   "confirmed": false
+   "cds_bp": 373.9,
+   "date": "2026-12-15",
+   "record_high": false,
+   "confirmed": true,
+   "source": "TradingKey (Bloomberg, ICE Data Services 자료)",
+   "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262350002-oracle-cloud-surge-ai-giants-cds-tighten-tradingkey",
+   "note": "실적 발표 다음 날인 12월 15일 5년 CDS가 장중 최대 3.5bp 좁혀진 373.9bp였다고 블룸버그·ICE 자료를 인용해 적었습니다. 사상 최고는 아닙니다."
   },
   {
    "key": "avgo",
@@ -31,16 +31,6 @@
    "url": "https://www.cnbc.com/2026/12/08/nvidia-credit-rating-jensen-huang.html",
    "note": "12월 8일 5년 CDS가 135.675bp로 일주일 전보다 약 7% 올랐다고 적었습니다. 11월 20일 종가 146bp보다 낮고 사상 최고라고 하지는 않았습니다.",
    "confirmed": true
-  },
-  {
-   "key": "orcl",
-   "cds_bp": 384.87,
-   "date": "2026-12-04",
-   "record_high": true,
-   "confirmed": true,
-   "source": "Business Upturn (Markit 자료)",
-   "url": "https://businessupturn.com/usa/money/us-markets/oracle-credit-default-swaps-hit-fresh-record-concerns-over-ai-debt-pile-intensify/",
-   "note": "FinancialJuice가 인용한 Markit 자료로 12월 4일 5년 CDS가 21.27bp 넓어진 사상 최고 384.87bp라고 적었습니다."
   }
  ],
  "alerts": {
@@ -50,6 +40,21 @@
   }
  },
  "events": [
+  {
+   "date": "2026-12-15",
+   "text": "TradingKey는 블룸버그가 인용한 ICE Data Services 자료로 오라클 5년 CDS가 실적 발표 뒤 12월 15일 장중 최대 3.5bp 좁혀진 373.9bp였고, 엔비디아·브로드컴 CDS도 함께 내렸다고 보도했습니다(엔비디아·브로드컴 수치는 없음).",
+   "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262350002-oracle-cloud-surge-ai-giants-cds-tighten-tradingkey"
+  },
+  {
+   "date": "2026-12-15",
+   "text": "세마포는 오라클이 실적 발표에서 밝힌 157억 달러 장비 금융(고정금리 5.5%, 5년 상환)을 엔비디아가 제공했다고 보도했습니다. 두 회사는 확인하지 않았습니다.",
+   "url": "https://finance.yahoo.com/news/nvidia-provided-oracles-15-7-213604721.html"
+  },
+  {
+   "date": "2026-12-14",
+   "text": "오라클이 2027 회계연도 2분기(11월 30일 결산) 실적을 발표했습니다. 분기 설비투자 308억 달러, 잉여현금흐름 약 -244억 달러였고, 2030 회계연도까지 투자 자금 조달을 마쳤다고 밝혔습니다. 신용등급 조치는 없었습니다.",
+   "url": "https://cryptobriefing.com/oracle-capex-30-8-billion-beats-estimates/"
+  },
   {
    "date": "2026-12-14",
    "text": "TokenPost는 오라클 5년 CDS가 12월 4일 사상 최고 384.87bp를 기록한 뒤 며칠 만에 400bp를 넘었다고 보도했습니다. 400bp 돌파의 정확한 수치와 날짜는 없고 자료 제공처도 적혀 있지 않습니다.",

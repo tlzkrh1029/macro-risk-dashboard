@@ -3,31 +3,31 @@
  "source": "SEC companyfacts API",
  "companies": {
   "orcl": {
-   "shares": 3023736000,
-   "shares_date": "2026-09-07",
+   "shares": 3139447000,
+   "shares_date": "2026-12-10",
    "debt": {
-    "value": 125337000000,
-    "date": "2026-08-31",
+    "value": 134851000000,
+    "date": "2026-11-30",
     "how": "LongTermNotesAndLoans+NotesPayableCurrent"
    },
    "lease": {
-    "value": 43806000000,
-    "date": "2026-08-31"
+    "value": 53003000000,
+    "date": "2026-11-30"
    },
    "cash": {
-    "value": 36369000000,
-    "date": "2026-08-31"
+    "value": 33884000000,
+    "date": "2026-11-30"
    },
    "cashflow": {
-    "capex": 28499000000,
-    "ocf": 23103000000,
+    "capex": 59324000000,
+    "ocf": 29510000000,
     "start": "2026-06-01",
-    "end": "2026-08-31",
+    "end": "2026-11-30",
     "form": "10-Q",
     "ttm": {
-     "capex": 75660000000,
-     "ocf": 46940000000,
-     "end": "2026-08-31"
+     "capex": 94452000000,
+     "ocf": 51281000000,
+     "end": "2026-11-30"
     }
    },
    "fetched": "2026-12-15"
