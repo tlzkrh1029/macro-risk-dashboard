@@ -1,69 +1,93 @@
 {
- "updated": "2026-10-21",
+ "updated": "2026-12-15",
  "source": "SEC companyfacts API",
  "companies": {
   "orcl": {
    "shares": 3023736000,
    "shares_date": "2026-09-07",
    "debt": {
-    "value": 125300000000,
+    "value": 125337000000,
     "date": "2026-08-31",
     "how": "LongTermNotesAndLoans+NotesPayableCurrent"
    },
+   "lease": {
+    "value": 43806000000,
+    "date": "2026-08-31"
+   },
    "cash": {
-    "value": 36370000000,
+    "value": 36369000000,
     "date": "2026-08-31"
    },
    "cashflow": {
-    "capex": 28500000000,
-    "ocf": 23100000000,
+    "capex": 28499000000,
+    "ocf": 23103000000,
     "start": "2026-06-01",
     "end": "2026-08-31",
-    "form": "10-Q"
+    "form": "10-Q",
+    "ttm": {
+     "capex": 75660000000,
+     "ocf": 46940000000,
+     "end": "2026-08-31"
+    }
    },
-   "fetched": "2026-10-21"
+   "fetched": "2026-12-15"
   },
   "avgo": {
    "shares": 4773629865,
    "shares_date": "2026-08-28",
    "debt": {
-    "value": 59420000000,
+    "value": 59419000000,
     "date": "2026-08-02",
     "how": "LongTermDebt"
    },
+   "lease": null,
    "cash": {
-    "value": 23980000000,
+    "value": 23975000000,
     "date": "2026-08-02"
    },
    "cashflow": {
-    "capex": 1010000000,
+    "capex": 1013000000,
     "ocf": 32950000000,
     "start": "2025-11-03",
     "end": "2026-08-02",
-    "form": "10-Q"
+    "form": "10-Q",
+    "ttm": {
+     "capex": 1250000000,
+     "ocf": 40653000000,
+     "end": "2026-08-02"
+    }
    },
-   "fetched": "2026-10-21"
+   "fetched": "2026-12-15"
   },
   "nvda": {
-   "shares": 24100000000,
-   "shares_date": "2026-08-21",
+   "shares": 24000000000,
+   "shares_date": "2026-12-07",
    "debt": {
-    "value": 33370000000,
-    "date": "2026-07-26",
+    "value": 32371000000,
+    "date": "2026-10-25",
     "how": "LongTermDebt"
    },
+   "lease": {
+    "value": 6342000000,
+    "date": "2026-10-25"
+   },
    "cash": {
-    "value": 22440000000,
-    "date": "2026-07-26"
+    "value": 29089000000,
+    "date": "2026-10-25"
    },
    "cashflow": {
-    "capex": 4430000000,
-    "ocf": 74420000000,
+    "capex": 8856000000,
+    "ocf": 122675000000,
     "start": "2026-01-26",
-    "end": "2026-07-26",
-    "form": "10-Q"
+    "end": "2026-10-25",
+    "form": "10-Q",
+    "ttm": {
+     "capex": 10140000000,
+     "ocf": 158863000000,
+     "end": "2026-10-25"
+    }
    },
-   "fetched": "2026-10-21"
+   "fetched": "2026-12-15"
   }
  }
 }
