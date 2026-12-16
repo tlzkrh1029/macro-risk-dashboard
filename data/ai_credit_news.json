@@ -1,16 +1,16 @@
 {
- "as_of": "2026-12-16",
+ "as_of": "2026-12-17",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written by the scheduled task from news; only numbers stated in a linked source. items: per company, the newest report that names its data provider (confirmed: true) and, if newer, the newest report that does not (confirmed: false). alerts: the level of the last [AI 신용 알림] per company, so a record high is announced again only when it is 10% higher.",
  "items": [
   {
    "key": "orcl",
-   "cds_bp": 373.9,
-   "date": "2026-12-15",
+   "cds_bp": 375.8,
+   "date": "2026-12-16",
    "record_high": false,
    "confirmed": true,
-   "source": "TradingKey (Bloomberg, ICE Data Services 자료)",
-   "url": "https://www.tradingkey.com/analysis/stocks/us-stocks/262350002-oracle-cloud-surge-ai-giants-cds-tighten-tradingkey",
-   "note": "실적 발표 다음 날인 12월 15일 5년 CDS가 장중 최대 3.5bp 좁혀진 373.9bp였다고 블룸버그·ICE 자료를 인용해 적었습니다. 사상 최고는 아닙니다."
+   "source": "TipRanks (Bloomberg 자료)",
+   "url": "https://www.tipranks.com/news/article/oracles-orcl-ai-gamble-no-longer-needs-a-home-run-as-q2-eases-funding-fears",
+   "note": "블룸버그 보도를 인용해 실적 발표 뒤 5년 CDS가 최대 20bp(약 5%) 내린 375.8bp로 12월 3일 이후 최저였다고 적었습니다. 사상 최고는 아닙니다."
   },
   {
    "key": "avgo",
@@ -40,6 +40,11 @@
   }
  },
  "events": [
+  {
+   "date": "2026-12-16",
+   "text": "TipRanks는 블룸버그 보도를 인용해 오라클 5년 CDS가 2분기 실적 발표 뒤 최대 20bp 내린 375.8bp로 12월 3일 이후 최저를 기록했다고 보도했습니다. 12월 14일에는 약 384bp였다고 적었고(The Capex Report 인용), 신용등급 조치는 없었습니다.",
+   "url": "https://www.tipranks.com/news/article/oracles-orcl-ai-gamble-no-longer-needs-a-home-run-as-q2-eases-funding-fears"
+  },
   {
    "date": "2026-12-15",
    "text": "TradingKey는 블룸버그가 인용한 ICE Data Services 자료로 오라클 5년 CDS가 실적 발표 뒤 12월 15일 장중 최대 3.5bp 좁혀진 373.9bp였고, 엔비디아·브로드컴 CDS도 함께 내렸다고 보도했습니다(엔비디아·브로드컴 수치는 없음).",
