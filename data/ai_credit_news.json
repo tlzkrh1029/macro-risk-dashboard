@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-17",
+ "as_of": "2026-12-18",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written by the scheduled task from news; only numbers stated in a linked source. items: per company, the newest report that names its data provider (confirmed: true) and, if newer, the newest report that does not (confirmed: false). alerts: the level of the last [AI 신용 알림] per company, so a record high is announced again only when it is 10% higher.",
  "items": [
   {
@@ -71,14 +71,14 @@
    "url": "https://tiltmacro.substack.com/p/currents-and-crosswinds-12-13-26"
   },
   {
+   "date": "2026-12-11",
+   "text": "야후 파이낸스는 CNBC 피파 스티븐스가 12월 7일 방송에서 오라클 5년 CDS가 400bp를 넘어 사상 최고라고 말했다고 보도했습니다. 정확한 수치와 자료 제공처는 적혀 있지 않으며, 오라클은 이미 알림을 낸 회사라 새 알림 대상이 아닙니다.",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/oracle-default-swaps-over-400-153552381.html"
+  },
+  {
    "date": "2026-12-10",
    "text": "GuruFocus는 오라클 부도 보호 비용이 일반 투기등급 채권의 가산금리를 넘어섰다고 보도했습니다. 수치와 만기, 자료 제공처는 적혀 있지 않습니다.",
    "url": "https://www.gurufocus.com/news/9249991/oracle-orcl-nears-junk-bond-status-as-default-insurance-costs-climb"
-  },
-  {
-   "date": "2026-12-08",
-   "text": "Global Eye 24(AI 보조 작성)는 zerohedge의 X 게시물을 인용해 오라클 5년 CDS가 20bp 오른 사상 최고 420bp로 마감했다고 보도했습니다. 자료 제공처는 확인되지 않으며, 마지막 알림 수준 399.7bp보다 약 5% 높아 알림 기준(10%)에는 못 미칩니다.",
-   "url": "https://globaleye24.com/news/oracle-credit-default-swaps-hit-record-420bp-4526"
   },
   {
    "date": "2026-12-09",
@@ -86,9 +86,9 @@
    "url": "https://wisevoter.com/world/2026/12/10/el-erian-tech-ai-credit-default-swap-spreads"
   },
   {
-   "date": "2026-12-07",
-   "text": "Tilt는 12월 7일 오라클 5년 CDS가 사상 최고인 399.7bp로 치솟았다고 보도했습니다. 같은 기사는 브로드컴 181.6bp, 엔비디아 136.5bp를 함께 적었지만 만기와 날짜는 밝히지 않았고, 데이터 출처도 적혀 있지 않습니다.",
-   "url": "https://tilt.now/news/story/2026-12-07-oracles-5-year-cds-hits-record-399-7-bps-as-ai-credit-risk-3rbzcbjeyqfnhebfyswvo6rs4"
+   "date": "2026-12-08",
+   "text": "Global Eye 24(AI 보조 작성)는 zerohedge의 X 게시물을 인용해 오라클 5년 CDS가 20bp 오른 사상 최고 420bp로 마감했다고 보도했습니다. 자료 제공처는 확인되지 않으며, 마지막 알림 수준 399.7bp보다 약 5% 높아 알림 기준(10%)에는 못 미칩니다.",
+   "url": "https://globaleye24.com/news/oracle-credit-default-swaps-hit-record-420bp-4526"
   },
   {
    "date": "2026-12-08",
@@ -99,6 +99,11 @@
    "date": "2026-12-08",
    "text": "TLDR Daily News(AI 작성 요약)는 파이낸셜타임스를 인용해 오라클 CDS가 12월 7일 400bp를 넘었다고 보도했습니다. 기사에 만기는 적혀 있지 않고 사상 최고라고 하지도 않았으며, 다른 출처로 확인되지 않았습니다.",
    "url": "https://tldrdailynews.com/news/business/business/oracle-credit-spreads-breach-400-basis-points-amid-ai-debt-concerns-rv4tsqyfvb"
+  },
+  {
+   "date": "2026-12-07",
+   "text": "Tilt는 12월 7일 오라클 5년 CDS가 사상 최고인 399.7bp로 치솟았다고 보도했습니다. 같은 기사는 브로드컴 181.6bp, 엔비디아 136.5bp를 함께 적었지만 만기와 날짜는 밝히지 않았고, 데이터 출처도 적혀 있지 않습니다.",
+   "url": "https://tilt.now/news/story/2026-12-07-oracles-5-year-cds-hits-record-399-7-bps-as-ai-credit-risk-3rbzcbjeyqfnhebfyswvo6rs4"
   },
   {
    "date": "2026-12-04",
