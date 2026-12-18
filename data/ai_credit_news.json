@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-18",
+ "as_of": "2026-12-19",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written by the scheduled task from news; only numbers stated in a linked source. items: per company, the newest report that names its data provider (confirmed: true) and, if newer, the newest report that does not (confirmed: false). alerts: the level of the last [AI 신용 알림] per company, so a record high is announced again only when it is 10% higher.",
  "items": [
   {
@@ -14,13 +14,13 @@
   },
   {
    "key": "avgo",
-   "cds_bp": 179,
-   "date": "2026-11-20",
+   "cds_bp": 170.5,
+   "date": "2026-12-11",
    "record_high": false,
-   "source": "Groundbreaker (Bloomberg 자료)",
-   "url": "https://www.groundbrkr.com/p/mark-to-swap-how-the-market-is-mispricing",
-   "note": "11월 17~19일 종가 기준 5년 선순위 CDS가 179bp라고 적었습니다(블룸버그). 사상 최고라고 하지는 않았습니다.",
-   "confirmed": true
+   "confirmed": true,
+   "source": "JPMorgan Chase Financial 신용연계채권 예비 가격보충서(SEC 424B2, Bloomberg 자료)",
+   "url": "https://www.sec.gov/Archives/edgar/data/19617/000121390026129043/ea0315267-01_424b2.htm",
+   "note": "브로드컴 5년 선순위 CDS가 12월 10일 170.50bp였다고 적었습니다(블룸버그). 11월 중순 179bp보다 낮고 사상 최고라고 하지는 않았습니다."
   },
   {
    "key": "nvda",
@@ -69,6 +69,11 @@
    "date": "2026-12-13",
    "text": "Built to Tilt 뉴스레터는 오라클 CDS가 약 406bp로 1년 전 118bp에서 올랐다고 적었습니다. 만기와 날짜, 자료 제공처는 적혀 있지 않고 사상 최고라고 하지도 않았습니다.",
    "url": "https://tiltmacro.substack.com/p/currents-and-crosswinds-12-13-26"
+  },
+  {
+   "date": "2026-12-11",
+   "text": "JPMorgan Chase Financial의 브로드컴 신용연계채권 예비 가격보충서(SEC 공시)는 블룸버그 자료로 브로드컴 5년 선순위 CDS가 12월 10일 170.50bp였다고 적었습니다. 사상 최고는 아니며, 이 기간 세 회사의 신용등급 조치나 대규모 채권·주식 발행 보도는 찾지 못했습니다.",
+   "url": "https://www.sec.gov/Archives/edgar/data/19617/000121390026129043/ea0315267-01_424b2.htm"
   },
   {
    "date": "2026-12-11",
