@@ -143,5 +143,6 @@
 {"d": "2026-09-25", "verdict": "경계", "hits": 1, "regime": "금리발 전이", "dd": -10.8, "hy": 83, "fell": true, "credit": true, "flags": ["rate", "cum"], "h12": 1, "btc": -30.0, "low": 1, "prev": 0},
 {"d": "2026-10-02", "verdict": "경계", "hits": 2, "regime": "금리발 전이", "dd": -10.5, "hy": 67, "fell": true, "credit": true, "flags": ["recent", "rate", "cum"], "h12": 2, "btc": -30.4, "low": 3, "prev": 1},
 {"d": "2026-10-09", "verdict": "경계", "hits": 2, "regime": "금리발 전이", "dd": -11.5, "hy": 66, "fell": true, "credit": true, "flags": ["recent", "rate", "cum"], "h12": 1, "btc": -45.1, "low": 3, "prev": 2},
-{"d": "2026-10-16", "verdict": "스트레스", "hits": 3, "regime": "금리 외 요인", "dd": -9.8, "hy": 49, "fell": true, "credit": false, "flags": ["recent", "cum"], "h12": 2, "btc": -47.2, "low": 4, "prev": 2}
+{"d": "2026-10-16", "verdict": "스트레스", "hits": 3, "regime": "금리 외 요인", "dd": -9.8, "hy": 49, "fell": true, "credit": false, "flags": ["recent", "cum"], "h12": 2, "btc": -47.2, "low": 4, "prev": 2},
+{"d": "2026-10-23", "verdict": "경계", "hits": 2, "regime": "금리 하락 속 전이", "dd": -9.6, "hy": 53, "fell": true, "credit": true, "flags": ["recent", "rate", "cum"], "h12": 2, "btc": -46.9, "low": 4, "prev": 3}
 ]}
