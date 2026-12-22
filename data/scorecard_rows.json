@@ -1,7 +1,7 @@
 {"rule": "2026-12-11", "note": "Scored weeks of the scorecard (results only). Written by weekly.py; see DASHBOARD.md section 5.", "rows": [
 {"d": "2024-01-12", "verdict": "안정", "hits": 0, "regime": "큰 변화 없음", "dd": -0.9, "hy": 6, "fell": false, "credit": false, "flags": [], "h12": 0, "btc": -7.8, "low": 0, "prev": null},
 {"d": "2024-01-19", "verdict": "안정", "hits": 0, "regime": "질서 있는 금리 상승", "dd": 0.0, "hy": 5, "fell": false, "credit": false, "flags": ["rate"], "h12": 0, "btc": -5.1, "low": 0, "prev": null},
-{"d": "2024-01-26", "verdict": "안정", "hits": 0, "regime": "질서 있는 금리 상승", "dd": -0.9, "hy": 20, "fell": false, "credit": false, "flags": ["rate"], "h12": 0, "btc": 0.0, "low": 0, "prev": 0},
+{"d": "2024-01-26", "verdict": "안정", "hits": 0, "regime": "질서 있는 금리 상승", "dd": -0.9, "hy": 20, "fell": false, "credit": false, "flags": ["rate"], "h12": 0, "btc": 0.0, "low": 0, "prev": null},
 {"d": "2024-02-02", "verdict": "안정", "hits": 0, "regime": "큰 변화 없음", "dd": -0.3, "hy": 5, "fell": false, "credit": false, "flags": [], "h12": 0, "btc": -1.4, "low": 0, "prev": 0},
 {"d": "2024-02-09", "verdict": "안정", "hits": 0, "regime": "질서 있는 금리 상승", "dd": -1.5, "hy": 5, "fell": false, "credit": false, "flags": ["rate"], "h12": 0, "btc": 0.0, "low": 1, "prev": 0},
 {"d": "2024-02-16", "verdict": "안정", "hits": 0, "regime": "질서 있는 금리 상승", "dd": -0.6, "hy": 3, "fell": false, "credit": false, "flags": ["rate"], "h12": 0, "btc": -2.7, "low": 1, "prev": 0},

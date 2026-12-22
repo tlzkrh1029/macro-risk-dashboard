@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-22",
+ "as_of": "2026-12-23",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written by the scheduled task from news; only numbers stated in a linked source. items: per company, the newest report that names its data provider (confirmed: true) and, if newer, the newest report that does not (confirmed: false). alerts: the level of the last [AI 신용 알림] per company, so a record high is announced again only when it is 10% higher.",
  "items": [
   {
@@ -24,13 +24,13 @@
   },
   {
    "key": "nvda",
-   "cds_bp": 127.76,
-   "date": "2026-12-18",
+   "cds_bp": 126.852,
+   "date": "2026-12-22",
    "record_high": false,
    "confirmed": true,
-   "source": "Reuters (The Star 전재)",
-   "url": "https://www.thestar.com.my/tech/tech-news/2026/12/18/from-ai-euphoria-to-anxiety-nvidia039s-turbulent-2026-in-five-charts",
-   "note": "로이터는 엔비디아 5년 CDS가 목요일(12월 17일) 기준 127.76bp로 직전 분기 말보다 약 44.7bp 높다고 적었습니다. 12월 8일 135.675bp보다 낮고 사상 최고라고 하지는 않았습니다."
+   "source": "CNBC",
+   "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
+   "note": "S&P 등급 하향 기사에서 엔비디아 5년 CDS가 126.852로 올랐다고 적었습니다(상승폭은 '147bp'로 적혀 있어 오기로 보입니다). 사상 최고라고 하지는 않았습니다."
   }
  ],
  "alerts": {
@@ -40,6 +40,11 @@
   }
  },
  "events": [
+  {
+   "date": "2026-12-22",
+   "text": "S&P가 수출통제 위반 가능성과 경영진 감독 미흡을 들어 엔비디아 장기 신용등급을 AA에서 AA-로 한 단계 낮추고 전망을 부정적으로 두었습니다. CNBC는 같은 날 5년 CDS가 126.852로 올랐다고 보도했고, 투자등급 상단은 유지됩니다.",
+   "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html"
+  },
   {
    "date": "2026-12-18",
    "text": "로이터는 엔비디아 5년 CDS가 12월 17일 기준 127.76bp로 직전 분기 말보다 약 44.7bp 높다고 보도했습니다. 12월 8일 135.675bp보다 낮고 사상 최고는 아닙니다.",
