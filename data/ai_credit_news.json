@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-23",
+ "as_of": "2026-12-24",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written by the scheduled task from news; only numbers stated in a linked source. items: per company, the newest report that names its data provider (confirmed: true) and, if newer, the newest report that does not (confirmed: false). alerts: the level of the last [AI 신용 알림] per company, so a record high is announced again only when it is 10% higher.",
  "items": [
   {
@@ -11,6 +11,16 @@
    "source": "TipRanks (Bloomberg 자료)",
    "url": "https://www.tipranks.com/news/article/oracles-orcl-ai-gamble-no-longer-needs-a-home-run-as-q2-eases-funding-fears",
    "note": "블룸버그 보도를 인용해 실적 발표 뒤 5년 CDS가 최대 20bp(약 5%) 내린 375.8bp로 12월 3일 이후 최저였다고 적었습니다. 사상 최고는 아닙니다."
+  },
+  {
+   "key": "orcl",
+   "cds_bp": 348,
+   "date": "2026-12-23",
+   "record_high": false,
+   "confirmed": false,
+   "source": "Phemex News (QCP Capital 보고서 인용)",
+   "url": "https://phemex.com/news/article/qcp-capital-flags-triple-macro-pressure-from-gulf-conflict-yen-weakness-and-ai-credit-risks-107461",
+   "note": "QCP Capital 보고서를 인용해 오라클 5년 CDS가 약 348bp로 엔비디아 127bp의 거의 세 배라고 적었습니다. 자료 제공처와 기준일은 적혀 있지 않고 사상 최고는 아닙니다."
   },
   {
    "key": "avgo",
@@ -40,6 +50,11 @@
   }
  },
  "events": [
+  {
+   "date": "2026-12-23",
+   "text": "Phemex News는 QCP Capital 보고서를 인용해 오라클 5년 CDS가 약 348bp로 엔비디아 CDS 127bp(만기 미기재)의 거의 세 배라고 적었습니다. 자료 제공처와 기준일은 확인되지 않으며, 12월 7일 사상 최고 약 400bp보다 낮습니다.",
+   "url": "https://phemex.com/news/article/qcp-capital-flags-triple-macro-pressure-from-gulf-conflict-yen-weakness-and-ai-credit-risks-107461"
+  },
   {
    "date": "2026-12-22",
    "text": "S&P가 수출통제 위반 가능성과 경영진 감독 미흡을 들어 엔비디아 장기 신용등급을 AA에서 AA-로 한 단계 낮추고 전망을 부정적으로 두었습니다. CNBC는 같은 날 5년 CDS가 126.852로 올랐다고 보도했고, 투자등급 상단은 유지됩니다.",
