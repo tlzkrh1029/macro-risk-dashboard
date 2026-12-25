@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-25",
+ "as_of": "2026-12-26",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written by the scheduled task from news; only numbers stated in a linked source. items: per company, the newest report that names its data provider (confirmed: true) and, if newer, the newest report that does not (confirmed: false). alerts: the level of the last [AI 신용 알림] per company, so a record high is announced again only when it is 10% higher.",
  "items": [
   {
