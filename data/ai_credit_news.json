@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-26",
+ "as_of": "2026-12-29",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written by the scheduled task from news; only numbers stated in a linked source. items: per company, the newest report that names its data provider (confirmed: true) and, if newer, the newest report that does not (confirmed: false). alerts: the level of the last [AI 신용 알림] per company, so a record high is announced again only when it is 10% higher.",
  "items": [
   {
@@ -47,9 +47,27 @@
   "orcl": {
    "cds_bp": 399.7,
    "date": "2026-12-07"
+  },
+  "nvda": {
+   "cds_bp": null,
+   "date": "2026-12-27"
+  },
+  "avgo": {
+   "cds_bp": null,
+   "date": "2026-12-27"
   }
  },
  "events": [
+  {
+   "date": "2026-12-27",
+   "text": "파이낸셜타임스는 오라클, 브로드컴, 엔비디아 등 주요 AI 기업의 CDS가 최근 몇 주 사이 사상 최고를 새로 썼고, 오라클 5년 CDS는 12월 처음 420bp를 넘은 뒤 소폭 내렸다고 보도했습니다(파이낸셜뉴스 인용). 브로드컴·엔비디아의 수치는 적혀 있지 않으며, 오라클은 마지막 알림 수준 399.7bp보다 약 5% 높아 알림 기준(10%)에 못 미칩니다.",
+   "url": "https://www.fnnews.com/news/202612281114404351"
+  },
+  {
+   "date": "2026-12-27",
+   "text": "Korea Daily는 FT 보도를 전하며 오라클 CDS가 420bp를 넘은 뒤 356.5bp로 내렸고, 브로드컴 166.5bp, 엔비디아 129.9bp라고 적었습니다. 만기와 날짜, 자료 제공처는 적혀 있지 않습니다.",
+   "url": "https://en.koreadaily.com/ai-cds-premium-record-high-default-insurance/"
+  },
   {
    "date": "2026-12-23",
    "text": "Phemex News는 QCP Capital 보고서를 인용해 오라클 5년 CDS가 약 348bp로 엔비디아 CDS 127bp(만기 미기재)의 거의 세 배라고 적었습니다. 자료 제공처와 기준일은 확인되지 않으며, 12월 7일 사상 최고 약 400bp보다 낮습니다.",
