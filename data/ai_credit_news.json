@@ -1,46 +1,36 @@
 {
- "as_of": "2026-12-29",
+ "as_of": "2026-12-30",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written by the scheduled task from news; only numbers stated in a linked source. items: per company, the newest report that names its data provider (confirmed: true) and, if newer, the newest report that does not (confirmed: false). alerts: the level of the last [AI 신용 알림] per company, so a record high is announced again only when it is 10% higher.",
  "items": [
   {
    "key": "orcl",
-   "cds_bp": 375.8,
-   "date": "2026-12-16",
+   "cds_bp": 355.1,
+   "date": "2026-12-28",
    "record_high": false,
    "confirmed": true,
-   "source": "TipRanks (Bloomberg 자료)",
-   "url": "https://www.tipranks.com/news/article/oracles-orcl-ai-gamble-no-longer-needs-a-home-run-as-q2-eases-funding-fears",
-   "note": "블룸버그 보도를 인용해 실적 발표 뒤 5년 CDS가 최대 20bp(약 5%) 내린 375.8bp로 12월 3일 이후 최저였다고 적었습니다. 사상 최고는 아닙니다."
-  },
-  {
-   "key": "orcl",
-   "cds_bp": 348,
-   "date": "2026-12-23",
-   "record_high": false,
-   "confirmed": false,
-   "source": "Phemex News (QCP Capital 보고서 인용)",
-   "url": "https://phemex.com/news/article/qcp-capital-flags-triple-macro-pressure-from-gulf-conflict-yen-weakness-and-ai-credit-risks-107461",
-   "note": "QCP Capital 보고서를 인용해 오라클 5년 CDS가 약 348bp로 엔비디아 127bp의 거의 세 배라고 적었습니다. 자료 제공처와 기준일은 적혀 있지 않고 사상 최고는 아닙니다."
+   "source": "Coinpaper (Bloomberg 자료, Moneycontrol 인용)",
+   "url": "https://coinpaper.com/41455/wall-street-is-paying-record-prices-to-insure-nvidia-and-oracle-debt",
+   "note": "Moneycontrol이 전한 블룸버그 자료로 오라클 5년 CDS가 12월 23일 355.1bp(18일 349.0, 21일 348.1)였다고 적었습니다. 사상 최고는 아닙니다."
   },
   {
    "key": "avgo",
-   "cds_bp": 170.5,
-   "date": "2026-12-11",
+   "cds_bp": 164.2,
+   "date": "2026-12-28",
    "record_high": false,
    "confirmed": true,
-   "source": "JPMorgan Chase Financial 신용연계채권 예비 가격보충서(SEC 424B2, Bloomberg 자료)",
-   "url": "https://www.sec.gov/Archives/edgar/data/19617/000121390026129043/ea0315267-01_424b2.htm",
-   "note": "브로드컴 5년 선순위 CDS가 12월 10일 170.50bp였다고 적었습니다(블룸버그). 11월 중순 179bp보다 낮고 사상 최고라고 하지는 않았습니다."
+   "source": "Coinpaper (Bloomberg 자료, Moneycontrol 인용)",
+   "url": "https://coinpaper.com/41455/wall-street-is-paying-record-prices-to-insure-nvidia-and-oracle-debt",
+   "note": "Moneycontrol이 전한 블룸버그 자료로 브로드컴 5년 CDS가 12월 23일 164.2bp(18일 164.4, 21일 165.2)였다고 적었습니다. 사상 최고는 아닙니다."
   },
   {
    "key": "nvda",
-   "cds_bp": 126.852,
-   "date": "2026-12-22",
+   "cds_bp": 130.3,
+   "date": "2026-12-28",
    "record_high": false,
    "confirmed": true,
-   "source": "CNBC",
-   "url": "https://www.cnbc.com/2026/12/22/nvidia-nvda-downgrade.html",
-   "note": "S&P 등급 하향 기사에서 엔비디아 5년 CDS가 126.852로 올랐다고 적었습니다(상승폭은 '147bp'로 적혀 있어 오기로 보입니다). 사상 최고라고 하지는 않았습니다."
+   "source": "Coinpaper (Bloomberg 자료, Moneycontrol 인용)",
+   "url": "https://coinpaper.com/41455/wall-street-is-paying-record-prices-to-insure-nvidia-and-oracle-debt",
+   "note": "Moneycontrol이 전한 블룸버그 자료로 엔비디아 5년 CDS가 12월 23일 130.3bp(18일 128.7, 21일 127.1)였다고 적었습니다. 이 숫자를 사상 최고라고 하지는 않았습니다."
   }
  ],
  "alerts": {
@@ -58,6 +48,11 @@
   }
  },
  "events": [
+  {
+   "date": "2026-12-28",
+   "text": "Coinpaper는 Moneycontrol이 전한 블룸버그 자료로 12월 23일 5년 CDS가 오라클 355.1bp, 브로드컴 164.2bp, 엔비디아 130.3bp였다고 적었습니다. FT가 전한 12월 사상 최고(오라클 420bp 초과)보다 낮고, 신용등급 조치나 대규모 발행 소식은 없었습니다.",
+   "url": "https://coinpaper.com/41455/wall-street-is-paying-record-prices-to-insure-nvidia-and-oracle-debt"
+  },
   {
    "date": "2026-12-27",
    "text": "파이낸셜타임스는 오라클, 브로드컴, 엔비디아 등 주요 AI 기업의 CDS가 최근 몇 주 사이 사상 최고를 새로 썼고, 오라클 5년 CDS는 12월 처음 420bp를 넘은 뒤 소폭 내렸다고 보도했습니다(파이낸셜뉴스 인용). 브로드컴·엔비디아의 수치는 적혀 있지 않으며, 오라클은 마지막 알림 수준 399.7bp보다 약 5% 높아 알림 기준(10%)에 못 미칩니다.",
