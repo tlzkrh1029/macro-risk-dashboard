@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-30",
+ "as_of": "2026-12-31",
  "note": "Reported 5-year CDS levels and credit events for the AI credit tab. Written by the scheduled task from news; only numbers stated in a linked source. items: per company, the newest report that names its data provider (confirmed: true) and, if newer, the newest report that does not (confirmed: false). alerts: the level of the last [AI 신용 알림] per company, so a record high is announced again only when it is 10% higher.",
  "items": [
   {
@@ -48,6 +48,11 @@
   }
  },
  "events": [
+  {
+   "date": "2026-12-30",
+   "text": "야후 파이낸스는 디 인포메이션 보도를 인용해 오라클의 최대 157억 달러 장비 금융(고정금리 5.5%) 대출자가 엔비디아가 아니라 브로드컴이라고 전했습니다. 두 회사는 확인하지 않았고, CDS 수치나 신용등급 조치는 없었습니다.",
+   "url": "https://finance.yahoo.com/technology/article/broadcom-not-nvidia-is-financing-oracles-157-billion-ai-chip-deal-report-125958447.html"
+  },
   {
    "date": "2026-12-28",
    "text": "Coinpaper는 Moneycontrol이 전한 블룸버그 자료로 12월 23일 5년 CDS가 오라클 355.1bp, 브로드컴 164.2bp, 엔비디아 130.3bp였다고 적었습니다. FT가 전한 12월 사상 최고(오라클 420bp 초과)보다 낮고, 신용등급 조치나 대규모 발행 소식은 없었습니다.",
